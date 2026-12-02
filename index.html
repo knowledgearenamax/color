@@ -717,6 +717,16 @@ function subscribeRoom() {
     roomData = snapshot.val();
     isHost = roomData.host === uid;
     renderByState();
+
+    // The host finishes the round as soon as every connected player has
+    // either confirmed manually or been auto-submitted when their timer ends.
+    if (isHost && roomData.state === "playing" && roomData.currentRound?.phase === "guess") {
+      const answers = roomData.currentRound.answers || {};
+      const playerCount = Object.keys(roomData.players || {}).length;
+      if (playerCount > 0 && Object.keys(answers).length >= playerCount) {
+        void finishRound();
+      }
+    }
   }, (error) => {
     console.error("Room listener failed:", error);
     toast("تعذر قراءة الغرفة. تحقق من قواعد Firebase والاتصال.");
@@ -976,12 +986,14 @@ function startTimer(phaseEnds, phase) {
     if (remaining <= 0) {
       clearInterval(timerInterval);
       timerInterval = null;
-      if (!online && isHost) {
-        if (phase === "memorize") void toGuess();
-        else void finishRound();
-      } else if (isHost) {
-        if (phase === "memorize") void toGuess();
-        else void finishRound();
+
+      if (phase === "memorize") {
+        // Only the host changes the shared room to the guessing phase.
+        if (isHost) void toGuess();
+      } else if (phase === "guess") {
+        // Save this player's latest colour automatically, even without
+        // pressing the confirmation button.
+        void submitAnswer(true);
       }
     }
   };
@@ -1009,13 +1021,16 @@ async function toGuess() {
   }
 }
 
-async function submitAnswer() {
+async function submitAnswer(automatic = false) {
   if (submitted || !roomData?.currentRound || roomData.currentRound.phase !== "guess") return;
   submitted = true;
   sfx.confirm();
+  $("readyMsg").textContent = automatic
+    ? "انتهى الوقت وتم حفظ لونك تلقائياً"
+    : "✓ تم تسجيل اختيارك";
   $("readyMsg").classList.remove("hide");
   $("submitColor").disabled = true;
-  const answer = { color: picked, at: Date.now() };
+  const answer = { color: picked, at: Date.now(), automatic };
 
   try {
     if (online) {
@@ -1343,7 +1358,7 @@ function drawSV() {
   blackGradient.addColorStop(1, "#000");
   context.fillStyle = blackGradient;
   context.fillRect(0, 0, width, height);
-  $("targetColor").style.backgroundColor = picked;
+  // Keep the memory target hidden (white) while the colour picker is active.
   updateCursor();
 }
 
