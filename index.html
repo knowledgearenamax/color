@@ -1,0 +1,1157 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device
+width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090d18">
+<meta name="description" content="Color 
+Memory Match — ﺍﻟﺠﻤﺎﻋﻴ
+ﺔ
+<title>Color Memory Match | ﺍﻷﻟﻮﺍ
+ﻥﺍﻷﻟﻮﺍﻥ
+ﺫﺍﻛﺮﺓ
+ﺫﺍﻛﺮﺓ
+ﻟﻌﺒﺔ
+
+">
+</title>
+<link rel="preconnect" href="https://
+fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?
+family=Cairo:wght@400;600;700;800&display=s
+wap" rel="stylesheet">
+<style>
+:root{--bg:#090d18;--panel:rgba(22,29,48,.82);-
+line:rgba(255,255,255,.12);--text:#f4f6ff;-
+muted:#a4aec7;--accent:#8b7cff;-
+accent2:#43d9c5;--gold:#ffd166;-
+silver:#cbd5e1;--bronze:#f59e0b}
+{box-sizing:border-box}
+body{margin:0;min
+height:100vh;background:radial-gradient(ellipse 
+at 12% 0%,#202650 0,transparent 38%),radial
+gradient(ellipse at 90% 90%,#103b45 
+0,transparent 30%),var(--bg);color:var(--text);font
+family:Cairo,system-ui,sans-serif}
+button,input,select{font:inherit}
+button{cursor:pointer;border:0;color:#fff;font
+weight:700;border-radius:14px;padding:12px 
+18px;transition:transform .16s,filter .16s}
+button:hover{filter:brightness(1.08);transform:tra
+nslateY(-1px)}
+button:disabled{opacity:.45;cursor:not
+allowed;transform:none}
+.primary{background:linear
+gradient(135deg,var(--accent),#5c55d9);box
+shadow:0 8px 28px #6c5ce733}
+.secondary{background:#273149;border:1px 
+solid var(--line)}
+.success{background:linear
+gradient(135deg,#20bca9,#178b9b)}
+input,select{width:100%;background:#101729;col
+or:var(--text);border:1px solid var(--line);border
+radius:13px;padding:12px 14px;outline:none}
+input:focus,select:focus{border-color:var(-
+accent)}
+.wrap{width:min(1080px,calc(100% - 
+28px));margin:auto;padding:24px 0 42px}
+.top{display:flex;align-items:center;justify
+content:space-between;gap:12px;flex
+wrap:wrap;margin-bottom:24px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:44px;height:44px;border
+radius:14px;background:conic
+gradient(#ff6b83,var(--gold),var(--accent2),var(-
+accent),#ff6b83);box-shadow:0 0 30px 
+#8b7cff55}
+.brand h1{font
+size:clamp(18px,3vw,27px);margin:0}
+.brand p{margin:0;color:var(--muted);font
+size:12px}
+.top-actions{display:flex;align
+items:center;gap:8px}
+.pill{font-size:12px;color:#c4cbe0;border:1px 
+solid var(--line);background:#ffffff08;border
+radius:999px;padding:7px 12px}
+.sound-btn{padding:7px 12px;border
+radius:999px;font
+size:12px;background:#ffffff0d;border:1px solid 
+var(--line)}
+.card{background:var(--panel);border:1px solid 
+var(--line);backdrop-filter:blur(18px);border
+radius:24px;padding:clamp(18px,3vw,30px);box
+shadow:0 20px 70px #0003}
+.grid{display:grid;grid-template-columns:1fr 
+1fr;gap:18px}
+.stack{display:grid;gap:14px}
+.muted{color:var(--muted)}.small{font
+size:13px}.center{text
+align:center}.hide{display:none!important}
+.section-title{margin:0 0 8px;font-size:21px}
+.formrow{display:grid;gap:8px}
+.actions{display:flex;gap:10px;flex
+wrap:wrap}.actions>{flex:1}
+.roomcode{font
+size:clamp(30px,7vw,48px);letter
+spacing:8px;font-weight:800;color:#d9d5ff;text
+align:center;direction:ltr}
+.players{display:grid;gap:9px;margin:14px 0}
+.player{display:flex;align-items:center;justify
+content:space-between;padding:10px 
+13px;border
+radius:13px;background:#ffffff08;border:1px 
+solid var(--line)}
+.player .name{display:flex;gap:8px;align
+items:center}.crown{color:var(--gold)}
+.status-strip{display:flex;flex
+wrap:wrap;gap:8px;width:100%}
+.status-chip{font-size:12px;padding:6px 
+11px;border
+radius:999px;background:#ffffff0a;border:1px 
+solid var(--line);display:inline-flex;align
+items:center;gap:6px}
+.status-chip.done{border
+color:#43d9c566;color:var(-
+accent2);background:#43d9c514}
+.game-layout{display:grid;grid-template
+columns:minmax(0,1.15fr) 
+minmax(270px,.85fr);gap:18px}
+.stage{min-height:410px;display:flex;flex
+direction:column;align-items:center;justify
+content:center;gap:16px}
+.target{width:min(250px,68vw);aspect
+ratio:1;border-radius:30px;border:1px solid 
+#ffffff55;box-shadow:0 24px 70px 
+#0004;transition:background .15s}
+.timer{width:80px;height:80px;border
+radius:50%;display:grid;place
+items:center;border:5px solid #ffffff25;border
+top-color:var(--accent2);font-size:24px;font
+weight:800;direction:ltr}
+.timer.urgent{border-top
+color:#ff6b83;color:#ff9aa9}
+.picker{width:100%;max
+width:460px;display:grid;gap:12px}
+.sv
+wrap{position:relative;width:100%;height:195px;b
+order-radius:13px;overflow:hidden;border:1px 
+solid var(--line);touch-action:none}
+.sv{width:100%;height:100%;cursor:crosshair;disp
+lay:block}
+.cursor
+ring{position:absolute;width:18px;height:18px;bor
+der:2.5px solid #fff;border-radius:50%;box
+shadow:0 0 0 1.5px #000,inset 0 0 2px 
+#000;transform:translate(-50%,-50%);pointer
+events:none}
+.hue{width:100%;height:22px;border
+radius:999px;touch
+action:none;background:linear
+gradient(90deg,red,#ff0,#0f0,#0ff,#00f,#f0f,red);c
+ursor:pointer;border:1px solid var(--line)}
+.rgb{display:grid;grid-template
+columns:repeat(3,1fr);gap:8px}.rgb label{font
+size:12px;color:var(--muted)}.rgb 
+input{padding:8px}
+.ready{color:var(--accent2);font-size:13px;font
+weight:700}
+.winner-banner{padding:20px;border
+radius:20px;background:linear
+gradient(135deg,#ffd16624,#8b7cff22);border:1p
+x solid #ffd16666;text-align:center}
+.winner-banner h3{margin:6px 0;font
+size:clamp(20px,3.5vw,28px);color:var(--gold)}
+.podium{display:grid;grid-template
+columns:repeat(3,1fr);gap:12px;align
+items:end;margin:6px 0}
+.podium-slot{padding:14px 10px;border
+radius:16px;background:#ffffff09;border:1px 
+solid var(--line);text-align:center}
+.podium-slot.first{border
+color:#ffd16677;background:#ffd16614;padding
+top:22px}
+.podium-slot.second{border-color:#cbd5e155}
+.podium-slot.third{border-color:#f59e0b55}
+.score{font-size:28px;font
+weight:800;color:#e4e0ff}
+.rank{display:grid;gap:10px}
+.rankitem{display:flex;align
+items:center;gap:12px;padding:13px;border:1px 
+solid var(--line);border
+radius:16px;background:#ffffff07}
+.swatches{display:flex;flex:1;min
+width:140px;height:46px;border
+radius:10px;overflow:hidden;border:1px solid 
+#ffffff26}
+.swatches>div{flex:1;display:flex;align
+items:center;justify-content:center;font
+size:11px;font-weight:700;text-shadow:0 1px 3px 
+#000c;color:#fff;direction:ltr}
+.footer{text-align:center;color:#7e89a5;font
+size:12px;margin-top:20px}
+.toast{position:fixed;bottom:20px;left:50%;transf
+orm:translateX(-50%);background:#202a40;borde
+r:1px solid var(--line);padding:12px 18px;border
+radius:14px;z-index:20;box-shadow:0 12px 35px 
+#0006}
+@media(max-width:760px){
+.grid,.game-layout,.podium{grid-template
+columns:1fr}
+.top{align-items:flex-start}
+.stage{min-height:310px}
+.target{width:min(210px,62vw)}
+.wrap{padding-top:16px}
+.actions button{min-width:100%}
+.rankitem{flex-wrap:wrap}
+{
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="brand">
+<div class="logo"></div>
+<div>ﺑﺪﻗﺔ
+
+<h1>Color Memory Match</h1>
+<p>ﺍﻟﻠﻮﻥ
+ﻭﻃﺎﺑﻖ
+
+ …ﺫﺍﻛﺮﺗﻚ
+ﺍﺧﺘﺒﺮ
+
+!</p>
+</div>
+</div>
+<div class="top-actions">
+<button class="sound-btn" id="soundBtn" 
+type="button">
+🔊ﻣﻔﻌﻞ
+ﺍﻟﺼﻮﺕ
+
+<span class="pill" id="connection">
+</button>ﺗﺠﺮﻳﺒﻲ
+ﻭﺿﻊ
+>span/<ﻣﺤﻠﻲ
+
+</div>
+</header>
+<main>
+<section class="card stack" id="home">
+<div>
+<h2 class="section-title"> ﺍﻷﻟﻮﺍﻥ ﺗﺤّﺪﻱ ﻓﻲ ﺑﻚ ﺃﻫًﻼ </ <h2 class="section-title"> ﺍﻷﻟﻮﺍﻥ ﺗﺤّﺪﻱ ﻓﻲ ﺑﻚ ﺃﻫًﻼ </
+h2>
+<p class="muted"> ﺍﻧﻀﻢ ﺃﻭ ﺃﺻﺪﻗﺎﺀﻙ، ﻭﺍﺩُﻉ ﻏﺮﻓﺔ ﺃﻧﺸﺊ >p/<. ﺍﻟﻐﺮﻓﺔ ﺭﻣﺰ ﺑﺎﺳﺘﺨﺪﺍ
+ﻡ
+</div>
+<div class="grid">
+<div class="stack">
+<div class="formrow">
+<label for="playerName"> ﺍﻟﻼﻋﺐ ﺍﺳﻢ </label>
+<input id="playerName" maxlength="20" 
+placeholder=" ﺍﺳﻤﻚ ﺍﻛﺘﺐ " 
+autocomplete="nickname">
+</div>
+<button class="primary" id="createBtn" 
+type="button"> ﺟﺪﻳﺪﺓ ﻏﺮﻓﺔ ﺇﻧﺸﺎﺀ </button>
+</div>
+<div class="stack">
+<div class="formrow">
+<label for="joinCode"> ﺍﻟﻐﺮﻓﺔ ﺭﻣﺰ </label>
+<input id="joinCode" maxlength="4" 
+placeholder="AB12" style="text
+transform:uppercase;direction:ltr;text
+align:center">
+</div>
+<button class="secondary" id="joinBtn" 
+type="button"> ﻏﺮﻓﺔ ﺇﻟﻰ ﺍﻻﻧﻀﻤﺎﻡ </button>
+</div>
+</div>
+<p class="small muted"> :ﺍﻟﻠﻌﺒﺔ ﺗﺠﺮﺑﺔ ﻳﻤﻜﻦ ﻣﻼﺣﻈﺔ  ﺇﻋﺪﺍﺩﺍﺕ ﺃﺩﺧﻞ ﻣﺨﺘﻠﻔﺔ، ﺃﺟﻬﺰﺓ ﺑﻴﻦ ﺍﻟﻠﻌﺐ ﻟﺘﻔﻌﻴﻞ ﻣﺤﻠﻴًﺎ
+.
+Firebase ﺍﻟﺒﺮﻣﺠﻲ ﺍﻟﻜﻮﺩ ﺃﻋﻠﻰ ﻓﻲ .</p>
+</section> </section>
+<section class="card hide" id="lobby">
+<div class="grid">
+<div class="stack">
+<h2 class="section-title"> ﺍﻻﻧﺘﻈﺎﺭ ﻏﺮﻓﺔ </h2>
+<p class="muted"> ﺇﻟﻰ ﺍﻟﺪﻋﻮﺓ ﺭﺍﺑﻂ ﺃﻭ ﺍﻟﺮﻣﺰ ﺃﺭﺳﻞ >p/<.ﺃﺻﺪﻗﺎﺋ
+ﻚ
+<div class="roomcode" id="roomCode">----</div>
+<div class="actions">
+<button class="secondary" id="copyCode" 
+type="button">ﺍﻟﺮﻣﺰ
+ﻧﺴﺦ
+
+</button>
+<button class="secondary" id="copyLink" 
+type="button">ﺍﻟﺪﻋﻮﺓ
+ﺭﺍﺑﻂ
+ﻧﺴﺦ
+
+</button>
+</div>
+<div class="formrow">
+<label for="roundCount">
+(ﻟﻠﻤﻀﻴﻒ
+
+) ﺍﻟﺠﻮﻻ
+ﺕﻋﺪﺩ
+
+</
+label>
+<select id="roundCount">
+<option value="3">3 ﺟﻮﻻﺕ</option>
+<option value="5" selected>5 ﺟﻮﻻﺕ</option>
+<option value="7">7 ﺟﻮﻻﺕ</option>
+<option value="10">10 ﺟﻮﻻﺕ</option>
+</select>
+</div>
+<button class="primary hide" id="startBtn" 
+type="button">ﺍﻟﻠﻌﺒﺔ
+ﺑﺪﺀ
+
+</button>
+</div>
+<div class="stack">
+<h3 class="section-title">ﺍﻟﻼﻋﺒﻮﻥ <span 
+class="pill" id="playerCount">0</span></h3>
+<div class="players" id="playerList"></div>
+<p class="small muted" id="lobbyHint"></p>
+</div>
+</div>
+</section>
+<section class="game-layout hide" id="game">
+<div class="card stage">
+<div class="timer" id="timer">10</div>
+<h2 id="stageTitle" class="center">ﺍﻟﻠﻮﻥ
+
+<p id="stageText" class="muted center">ﺍﺣﻔﻆ
+
+</
+h2>ﺟﻴﺪًﺍ،
+ﻗﺮﻳﺒًﺎ
+ﺍﻟﻠﻮﻥ
+ﺳﻴﺨﺘﻔﻲ
+ﺭّﻛﺰ
+
+</p>
+<div class="target" id="targetColor"></div>
+<div class="small muted" id="roundLabel"> ﺍﻟﺠﻮﻟﺔ
+1</div>
+<div class="status-strip" id="readyStrip"></div>
+</div>
+<div class="card stack">
+<div class="center">
+<h2 class="section-title">ﺍﻟﻤﻄﺎﺑﻖ
+
+<p class="muted small">ﺣﺘﻰ
+ﺍﻟﻠﻮﻥ
+ﺍﺧﺘﻴﺎﺭﻙ
+ﺍﺧﺘﺮ
+ﺍﻵﺧﺮﻭﻥ
+ﺍﻟﺠﻮﻟﺔ
+
+</h2>ﻳﺮﻯ
+ﺗﻨﺘﻬﻲ
+ﻟﻦ
+
+.</p>
+</div>
+<div class="picker" id="picker">
+<div class="sv-wrap">
+<canvas class="sv" id="sv" width="600" 
+height="260" aria-label="ﺍﻟﻠﻮﻥ
+ﺍﺧﺘﻴﺎﺭ
+ﻟﻮﺣﺔ
+
+"></
+canvas>
+<div class="cursor-ring" id="svCursor"></div>
+</div>
+<div class="hue" id="hue" aria-label="ﺗﺪﺭﺝ
+ﺷﺮﻳﻂ
+>div/<>"ﺍﻟﻠﻮﻥ
+
+<div class="rgb">
+<label>R<input type="number" id="r" min="0" 
+max="255" value="120"></label>
+<label>G<input type="number" id="g" min="0" 
+max="255" value="120"></label>
+<label>B<input type="number" id="b" min="0" 
+max="255" value="120"></label>
+</div>
+<button class="success" id="submitColor" 
+type="button">ﺍﻟﻠﻮﻥ
+ﺗﺄﻛﻴﺪ
+
+</button>
+<div class="ready hide" id="readyMsg">ﺗﺴﺠﻴﻞ
+ﺗﻢ
+>div/<✓ ﺍﺧﺘﻴﺎﺭﻙ
+
+</div>
+</div>
+</section>
+<section class="card hide stack" id="results">
+<div class="center">
+<h2 class="section-title" id="resultTitle"> ﻧﺘﺎﺋﺞ>h2/<ﺍﻟﺠﻮﻟﺔ
+
+<p class="muted" id="resultSubtitle">ﺣﺴﺐ
+ﺩﻗﺔ
+ﺍﻟﺘﺮﺗﻴﺐ
+ﺍﻟﻠﻮﻥ
+
+</p>
+</div>
+<div id="finalShowcase" class="stack hide"></
+div>
+<div class="rank" id="roundRanks"></div>
+<button class="primary hide" id="nextBtn" 
+type="button">ﺍﻟﺘﺎﻟﻴﺔ
+ﺍﻟﺠﻮﻟﺔ
+
+</button>
+<button class="secondary hide" id="againBtn" 
+type="button">ﺃﺧﺮﻯ
+ﻣﺮﺓ
+ﺍﻟﻌﺐ
+
+</button>
+</section>
+</main>
+<div class="footer">Color Memory Match · ﻟﻌﺒﺔ
+<div class="footer">Color Memory Match · ﻟﻌﺒﺔﺫﺍﻛﺮﺓ
+ﺍﻟﺠﻤﺎﻋﻴﺔ
+ﺍﻷﻟﻮﺍﻥ
+
+</div>
+</div>
+<div class="toast hide" id="toast"></div>
+<script type="module">
+/* ================= FIREBASE CONFIG — ﺿﻊﺑﻴﺎﻧﺎﺕ
+ﻫﻨﺎ
+ﻣﺸﺮﻭﻋﻚ
+
+ ================= /
+
+/
+ const firebaseConfig = {
+    apiKey: "AIzaSyCRZXAfKhWEZat_4JUmHpZ38GXbjQkWb1s",
+    authDomain: "game-ecea4.firebaseapp.com",
+    databaseURL: "https://game-ecea4-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "game-ecea4",
+    storageBucket: "game-ecea4.firebasestorage.app",
+    messagingSenderId: "603215473842",
+    appId: "1:603215473842:web:36811214ab9f693440adab",
+    measurementId: "G-ZENC00VMSL"
+  }:
+=======================================
+/* =================================
+import { initializeApp } from "https://
+www.gstatic.com/firebasejs/10.14.1/firebase
+app.js";
+import { getDatabase, ref, set, update, get, 
+onValue, serverTimestamp } from "https://
+www.gstatic.com/firebasejs/10.14.1/firebase
+database.js";
+const $` = id => document.getElementById(id);
+let db = null, online = false, roomId = "", uid = 
+crypto.randomUUID(), playerName = "", isHost = 
+false;
+let roomData = null, roundColor = "#ffffff", picked 
+= "#4d88ff";
+let hue = 220, sat = 70, val = 100;
+let timerInterval = null, unsubscribe = null, 
+submitted = false, soundEnabled = true, 
+lastBeepSec = null;
+/* Web Audio API Sound Effects */
+let audioCtx = null;
+function playTone(freq, duration = 0.12, type = 
+"sine", gainVal = 0.08, delay = 0) {
+if (!soundEnabled) return;
+try {
+audioCtx = audioCtx || new 
+(window.AudioContext || 
+window.webkitAudioContext)();
+if (audioCtx.state === "suspended") 
+audioCtx.resume();
+const now = audioCtx.currentTime + delay;
+const osc = audioCtx.createOscillator();
+const gain = audioCtx.createGain();
+osc.type = type;
+osc.frequency.setValueAtTime(freq, now);
+gain.gain.setValueAtTime(gainVal, now);
+gain.gain.exponentialRampToValueAtTime(0.000
+1, now + duration);
+osc.connect(gain);
+gain.connect(audioCtx.destination);
+osc.start(now);
+osc.stop(now + duration);
+} catch (_) {}
+{
+const sfx = {
+tick: () => playTone(760, 0.08, "triangle", 0.07),
+confirm: () => { playTone(580, 0.08, "sine", 0.08, 
+0); playTone(860, 0.12, "sine", 0.08, 0.07); },
+reveal: () => { playTone(523.25, 0.12, "triangle", 
+0.08, 0); playTone(659.25, 0.14, "triangle", 0.08, 
+0.1); playTone(783.99, 0.2, "triangle", 0.09, 0.2); },
+win: () => { [523.25, 659.25, 783.99, 
+1046.5].forEach((n, i) => playTone(n, 0.22, 
+"triangle", 0.1, i * 0.11)); }
+;{
+$("soundBtn").onclick = () =&gt; { soundEnabled 
+= !soundEnabled; $("soundBtn").textContent = 
+soundEnabled ? "
+🔊ﺍﻟﺼﻮﺕ
+
+🔇
+" : "ﻣﻔﻌﻞ
+ﺍﻟﺼﻮﺕ
+;"ﻣﻜﺘﻮﻡ
+
+;{
+const validConfig = () => firebaseConfig.apiKey !
+== "YOUR_API_KEY" && 
+firebaseConfig.databaseURL.includes("firebaseio
+.com");
+if (validConfig()) {
+try {
+const app = initializeApp(firebaseConfig);
+db = getDatabase(app);
+const app = initializeApp(firebaseConfig);
+db = getDatabase(app);
+online = true;
+`$("connection").textContent = "Firebase ﻣﺘﺼﻞ";
+} catch (e) { console.warn(e); }
+{
+function toast(msg) {
+("toast").classList.remove("hide");
+clearTimeout(toast._t);
+toast._t = setTimeout(() => 
+latex
+("toast").classList.add("hide"), 2600); } 
+function show(id) { ["home", "lobby", 
+"game", "results"].forEach(x =&gt; 
+(x).classList.toggle("hide", x !== id)); }
+function makeCode() { return 
+Math.random().toString(36).slice(2, 
+6).toUpperCase(); }
+function colorHex() { return "#" + [0, 1, 2].map(() 
+=> Math.floor(Math.random() * ﺃﻭً
+ﻻ
+256).toString(16).padStart(2, "0")).join(""); }
+function normalizeName() { const n = 
+$`("playerName").value.trim(); if (!n) { toast(" ﺍﻛﺘﺐﺍﺳﻢ
+ﺍﻟﻼﻋﺐ
+
+"); return null; } return n.slice(0, 20); }
+function dbRoom() { return ref(db, "rooms/" + 
+roomId); }
+function subscribeRoom() {
+if (!online) return;
+unsubscribe?.();
+unsubscribe = onValue(dbRoom(), s => {
+if (!s.exists()) { toast("ﻣﻮﺟﻮﺩﺓ
+ﺗﻌﺪ
+ﻟﻢ
+ﺍﻟﻐﺮﻓﺔ
+
+"); 
+show("home"); return; }
+roomData = s.val();
+renderLobby();
+if (roomData.state === "playing") renderGame();
+if (roomData.state === "results") renderResults();
+if (roomData.state === "finished") renderFinal();
+}, () => toast("ﺑﺎﻟﻐﺮﻓﺔ
+ﺍﻻﺗﺼﺎﻝ
+ﺗﻌﺬﺭ
+
+"));
+{
+function renderLobby() {
+if (!roomData) return;
+show("lobby");
+$("roomCode").textContent = roomId; const 
+players = Object.entries(roomData.players || {}); $
+("playerCount").textContent = players.length;
+$("playerList").innerHTML = ""; 
+players.forEach(([id, p]) =&gt; { const el = 
+document.createElement("div"); el.className = 
+"player"; el.innerHTML =<span class="name">
+{id === roomData.host ? "ﻻﻋﺐ
+
+" : "ﺍﻟﻤﻀﻴﻒ
+
+"}</
+span>; el.querySelector(".name span:last
+child").textContent = p.name; $
+("playerList").append(el);
+;({
+isHost = roomData.host === uid;
+$("startBtn").classList.toggle("hide", !isHost); $
+("roundCount").disabled = !isHost;
+$("roundCount").value = roomData.totalRounds || 
+5; $("lobbyHint").textContent = isHost ? " ﺃﻧﺖﺍﻟﻤﻀﻴﻒ.
+ﺍﻟﻤﻀﻴﻒ
+ﺍﻧﺘﻈﺮ
+
+" : "ﻣﺴﺘﻌﺪًﺍ.
+ﺍﻟﺠﻤﻴﻊ
+ﻳﻜﻮﻥ
+ﻋﻨﺪﻣﺎ
+ﺍﺑﺪﺃ
+
+ﺍﻟﻠﻌﺒ
+ﺔﻟﺒﺪﺀ
+
+.";
+{
+async function createRoom() {
+playerName = normalizeName(); if (!
+playerName) return;
+roomId = makeCode(); isHost = true;
+const player = { name: playerName, score: 0 };
+if (online) {
+const room = { host: uid, state: "lobby", 
+totalRounds: 5, round: 0, players: { [uid]: player }, 
+createdAt: serverTimestamp() };
+try { await set(dbRoom(), room); 
+subscribeRoom(); }
+catch { toast(" ﺇﻋﺪﺍﺩﺍﺕ
+ﻣ
+ﻦﺗﺤﻘﻖ
+ﺍﻟﻐﺮﻓﺔ.
+ﺇﻧﺸﺎﺀ
+ﻓﺸﻞ
+
+Firebase."); }
+} else {
+roomData = { host: uid, state: "lobby", 
+totalRounds: 5, round: 0, players: { [uid]: player } };
+renderLobby();
+toast("ﻣﺤﻠﻴﺔ
+ﺗﺠﺮﻳﺒﻴﺔ
+ﻏﺮﻓﺔ
+ﺇﻧﺸﺎﺀ
+ﺗﻢ
+
+");
+{
+{
+async function joinRoom() {
+playerName = normalizeName(); if (!
+playerName) return;
+roomId = $
+("joinCode").value.trim().toUpperCase(); if 
+(roomId.length !== 4) { toast("ﻣﻦ
+ﻏﺮﻓﺔ
+
+4 Firebase ﻓّﻌﻞ"(return; } if (!online) { toast ;)"ﺧﺎﻧﺎﺕ
+ﻟﻼﻧﻀﻤﺎ
+ﻡﺭﻣﺰ
+ﺁﺧﺮ
+ﺟﻬﺎﺯ
+ﻣﻦ
+ﺃﺩﺧﻞ
+
+"); return; } try { const s = await 
+get(dbRoom()); if (!s.exists()) { toast("ﺍﻟﻌﺜﻮﺭ
+ﺍﻟﻐﺮﻓﺔ
+ﻋﻠﻰ
+ﻳﺘﻢ
+ﻟﻢ
+
+"); return; } const data = s.val(); if 
+(data.state !== "lobby") { toast("ﺑﺎﻟﻔﻌﻞ
+ﺑﺪﺃﺕ
+ﺍﻟﻠﻌﺒﺔ
+
+"); 
+return; } await update(ref(db,rooms/
+{uid}`), { name: playerName, 
+score: 0 });
+subscribeRoom();
+} catch { toast(" ﺇﻋﺪﺍﺩﺍﺕ
+ﻣ
+ﻦﺗﺤﻘﻖ
+ﺍﻻﻧﻀﻤﺎﻡ.
+ﺗﻌﺬﺭ
+
+Firebase."); }
+{
+async function startGame() {
+if (!isHost) return;
+const total = +$`("roundCount").value;
+if (online) { await update(dbRoom(), { state: 
+"playing", round: 1, totalRounds: total }); await 
+beginRound(); }
+else { roomData.totalRounds = total; 
+roomData.state = "playing"; roomData.round = 1; 
+await beginRound(); }
+{
+async function beginRound() {
+if (!isHost) return;
+roundColor = colorHex();
+submitted = false;
+const data = { color: roundColor, phase: 
+"memorize", phaseEnds: Date.now() + 10000, 
+answers: {} };
+if (online) await update(ref(db, rooms/${roomId}/
+currentRound`), data);
+else { roomData.currentRound = data; 
+const data = { color: roundColor, phase: 
+"memorize", phaseEnds: Date.now() + 10000, 
+answers: {} };
+if (online) await update(ref(db, rooms/${roomId}/
+currentRound`), data);
+else { roomData.currentRound = data; 
+renderGame(); }
+{
+function renderReadyStrip() {
+const strip = 
+latex
+("readyStrip"); strip.innerHTML = ""; 
+const players = 
+Object.entries(roomData?.players || {}); 
+const answers = 
+roomData?.currentRound?.answers || {}; 
+players.forEach(([id, p]) =&gt; { const 
+isDone = Boolean(answers[id]); const chip 
+= document.createElement("span"); 
+chip.className = "status-chip" + (isDone ? 
+" done" : ""); chip.textContent = isDone ? 
+`
+✅
+{p.name} — ﺟﺎﻫﺰ:
+⏳
+ ${p.name};
+strip.append(chip);
+;({
+{
+function renderGame() {
+show("game");
+const r = roomData.currentRound;
+if (!r) return;
+roundColor = r.color;
+$("roundLabel").textContent =ﺍﻟﺠﻮﻟﺔ 
+{roomData.totalRounds}; 
+const memorize = r.phase === "memorize"; $
+("stageTitle").textContent = memorize ? " ﺍﺣﻔﻆﺍﻟﻠﻮﻥ
+ﺍﻟﻤﻄﺎﺑﻖ
+ﺃﻭ
+ﺍﻟﻠﻮﺣﺔ
+ﻣﻦ
+ﺍﻟﻠﻮﻥ
+ﺍﺧﺘﺮ
+
+" : "
+";
+$("stageText").textContent = memorize ? "ﺭّﻛﺰﺟﻴﺪًﺍ،
+ﺍﻟﻠﻮﻥ
+ﺣّﺪﺩ
+
+" : "ﻗﺮﻳﺒًﺎ
+ﺍﻟﻠﻮﻥ
+ﺳﻴﺨﺘﻔﻲ
+ﺍﻟﻠﻮﻥ
+ﺍﻟﻠﻮﻥ
+ﺗﺄﻛﻴﺪ
+ﺗﺄﻛﻴﺪ
+ﺍﺿﻐﻂ
+ﺍﺿﻐﻂ
+
+ RGB ﺛ
+ﻢﺛﻢ
+
+"; $
+"; $
+("targetColor").style.background = memorize ? 
+r.color : "#ffffff";
+$("picker").classList.toggle("hide", memorize); if 
+(!memorize && !submitted) { $
+("submitColor").disabled = false;
+`$("readyMsg").classList.add("hide");
+drawSV();
+syncRGB();
+{
+renderReadyStrip();
+startTimer(Math.max(0, Math.ceil((r.phaseEnds - 
+Date.now()) / 1000)), r.phase);
+{
+function startTimer(seconds, phase) {
+clearInterval(timerInterval);
+lastBeepSec = null;
+const end = Date.now() + seconds * 1000;
+const tick = () => {
+const left = Math.max(0, Math.ceil((end - 
+Date.now()) / 1000));
+("timer").classList.toggle("urgent", left <= 3 && 
+left > 0);
+if (left <= 3 && left > 0 && left !== lastBeepSec) {
+lastBeepSec = left;
+sfx.tick();
+{
+if (left <= 0) {
+clearInterval(timerInterval);
+if (phase === "memorize") toGuess();
+else finishRound();
+{
+;{
+tick();
+timerInterval = setInterval(tick, 250);
+{
+async function toGuess() {
+if (!isHost) return;
+const data = { phase: "guess", phaseEnds: 
+Date.now() + 15000 };
+if (online) await update(ref(db, rooms/${roomId}/
+currentRound`), data);
+else { Object.assign(roomData.currentRound, 
+data); renderGame(); }
+{
+async function submitAnswer() {
+if (submitted) return;
+submitted = true;
+submitted = true;
+sfx.confirm();
+$("readyMsg").classList.remove("hide"); $
+("submitColor").disabled = true;
+const answer = { color: picked, at: Date.now() };
+if (online) {
+try {
+await update(ref(db, rooms/${roomId}/
+currentRound/answers/
+{roomId}/players)); const total = 
+Object.keys(s.val() || {}).length; const a = await 
+get(ref(db,rooms/${roomId}/currentRound/
+answers));
+if (Object.keys(a.val() || {}).length >= total && 
+isHost) finishRound();
+} catch { toast("ﺍﻹﺟﺎﺑﺔ
+ﺗﺴﺠﻴﻞ
+ﻳﺘﻢ
+ﻟﻢ
+
+"); }
+} else {
+roomData.currentRound.answers[uid] = answer;
+renderReadyStrip();
+finishRound();
+{
+{
+/* CIELAB Delta E Accuracy */
+function rgb(hex) { return [1, 3, 5].map(i => 
+parseInt(hex.slice(i, i + 2), 16)); }
+function rgbLab(hex) {
+let [r, g, b] = rgb(hex).map(v => v / 255).map(v => 
+v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 
+2.4);
+let x = (r * 0.4124 + g * 0.3576 + b * 0.1805) / 
+0.95047;
+let y = (r * 0.2126 + g * 0.7152 + b * 0.0722);
+let z = (r * 0.0193 + g * 0.1192 + b * 0.9505) / 
+1.08883;
+const f = t => t > 0.008856 ? Math.cbrt(t) : 7.787 
+* t + 16 / 116;
+return [116 * f(y) - 16, 500 * (f(x) - f(y)), 200 * 
+(f(y) - f(z))];
+{
+function deltaE(a, b) {
+const A = rgbLab(a), B = rgbLab(b);
+return Math.sqrt(A.reduce((s, v, i) => s + (v - B[i]) 
+** 2, 0));
+{
+function accuracy(a, b) { return Math.max(0, 
+Math.min(10, 10 - deltaE(a, b) / 10)); }
+async function finishRound() {
+if (!isHost && online) return;
+clearInterval(timerInterval);
+const players = roomData.players || {};
+const answers = 
+roomData.currentRound?.answers || {};
+const scores = {};
+Object.entries(players).forEach(([id, p]) => {
+const ans = answers[id]?.color || "#000000";
+scores[id] = { accuracy: accuracy(roundColor, 
+ans), answer: ans, name: p.name };
+;({
+const ranked = Object.entries(scores).sort((a, b) 
+=> b[1].accuracy - a[1].accuracy);
+if (online) {
+const updates = { state: "results", lastResults: 
+const updates = { state: "results", lastResults: 
+scores };
+ranked.forEach(([id, s]) => updates[players/${id}/
+score`] = (players[id].score || 0) + s.accuracy);
+await update(dbRoom(), updates);
+} else {
+roomData.lastResults = scores;
+ranked.forEach(([id, s]) => 
+roomData.players[id].score = 
+(roomData.players[id].score || 0) + s.accuracy);
+roomData.state = "results";
+renderResults();
+{
+{
+function renderResults() {
+show("results");
+sfx.reveal();
+("resultSubtitle").textContent = "ﺩﻗﺔ
+ﺣﺴﺐ
+ﺍﻟﺘﺮﺗﻴﺐ
+;"ﺍﻟﻠﻮﻥ
+
+const isLastRound = roomData.round >= 
+roomData.totalRounds;
+roomData.totalRounds;
+{roomData.round}): ﺍﻟﺠﻮﻟﺔ
+ﻧﺘﺎﺋ
+ﺞ
+("roundRanks").innerHTML 
+= "";
+const entries = 
+Object.entries(roomData.lastResults || {}).sort((a, 
+b) => b[1].accuracy - a[1].accuracy);
+entries.forEach(([id, s], i) => {
+const el = document.createElement("div");
+el.className = "rankitem";
+el.innerHTML = <b&gt;${i + 1}</b><div 
+style="flex:1"><strong></strong><div 
+class="small muted">ﺍﻟﺠﻮﻟﺔ
+ﺩﻗﺔ
+
+: $
+{s.accuracy.toFixed(1)} / 10&lt;/div&gt;&lt;/
+div&gt;&lt;div class="swatches"&gt;&lt;div&gt;&lt;/
+div&gt;&lt;div&gt;&lt;/div&gt;&lt;/div>;
+el.querySelector("strong").textContent = s.name;
+const [origDiv, pickDiv] = 
+el.querySelectorAll(".swatches div");
+origDiv.style.background = roundColor;
+origDiv.textContent = roundColor.toUpperCase();
+origDiv.textContent = roundColor.toUpperCase();
+pickDiv.style.background = s.answer;
+pickDiv.textContent = s.answer.toUpperCase();
+latex
+("roundRanks").append(el); }); 
+("nextBtn").textContent = isLastRound ? " ﻋﺮﺽﺍﻟﺘﺘﻮﻳﺞ
+ﺍﻟﺘﺎﻟﻴﺔ
+ﺍﻟﺠﻮﻟﺔ
+
+" : "ﺍﻟﻨﻬﺎﺋﻲ
+ﻭﺍﻟﺘﺮﺗﻴﺐ
+
+";
+("againBtn").classList.add("hide");
+{
+function renderFinal() {
+show("results");
+sfx.win();
+("resultSubtitle").textContent = ﻣﺠﻤﻮﻉ $
+{roomData.totalRounds} ﺍﻟﺘﺤﺪ
+ﻱﻣﻦ
+ﺟﻮﻻﺕ
+
+; const 
+sorted = Object.entries(roomData.players || 
+{}).sort((a, b) =&gt; (b[1].score || 0) - (a[1].score || 
+0)); const winner = sorted[0]?.[1]; const 
+showcase =$("finalShowcase");
+showcase.classList.remove("hide");
+showcase.innerHTML = "";
+if (winner) {
+const avg = ((winner.score || 0) / Math.max(1, 
+roomData.totalRounds)).toFixed(1);
+const banner = document.createElement("div");
+banner.className = "winner-banner";
+banner.innerHTML = <div style="font
+size:28px"&gt;
+👑
+&lt;/div&gt;&lt;h3&gt; ﻳﺎ
+ﺍﻟﻔﻮ
+ﺯﻣﺒﺮﻭﻙ
+
+${winner.name}!</h3><div class="muted 
+small">ﺍﻟﻜﻠﻲ
+ﺍﻟﻤﺠﻤﻮﻉ
+
+: <b>${(winner.score || 
+0).toFixed(1)}&lt;/b&gt; · ﺍﻟﺪﻗ
+ﺔﻣﺘﻮﺳﻂ
+
+: &lt;b&gt;$
+{avg} / 10</b></div>`;
+showcase.append(banner);
+{
+const podiumOrder = [sorted[1], sorted[0], 
+sorted[2]].filter(Boolean);
+const podiumOrder = [sorted[1], sorted[0], 
+sorted[2]].filter(Boolean);
+const podiumClass = ["second", "first", "third"];
+const medals = { 0: "
+🥇
+", 1: "
+🥈
+", 2: "
+" };
+const podium = document.createElement("div");
+podium.className = "podium";
+podiumOrder.forEach(p => {
+const rankIdx = sorted.findIndex(([, item]) => 
+item === p[1]);
+const slot = document.createElement("div");
+slot.className = "podium-slot " + 
+(podiumClass[rankIdx] || "");
+🥉
+slot.innerHTML = <div style="font-size:22px"&gt;$
+{medals[rankIdx] || "#" + (rankIdx + 1)}</div><div 
+style="font-weight:800;margin-top:4px">
+{(p[1].score || 0).toFixed(1)} ﻧﻘﻄﺔ</div>`;
+podium.append(slot);
+;({
+showcase.append(podium);
+latex
+latex
+("roundRanks").innerHTML = ""; 
+("roundRanks").innerHTML = ""; 
+("roundRanks").innerHTML = ""; 
+("roundRanks").innerHTML = ""; 
+sorted.forEach(([id, p], i) =&gt; { const el 
+= document.createElement("div"); 
+el.className = "rankitem"; el.innerHTML = 
+`<b&gt;
+{medals[i] || i + 1}</b><strong style="flex:1"></
+strong><span class="score"></span>; 
+el.querySelector("strong").textContent = p.name; 
+el.querySelector(".score").textContent = (p.score 
+|| 0).toFixed(1); $("roundRanks").append(el);
+;({
+$("nextBtn").classList.add("hide"); $
+("againBtn").classList.toggle("hide", !isHost);
+{
+async function nextRound() {
+if (!isHost) return;
+if (roomData.round >= roomData.totalRounds) {
+if (online) await update(dbRoom(), { state: 
+"finished" });
+else { roomData.state = "finished"; renderFinal(); }
+return;
+{
+if (online) await update(dbRoom(), { state: 
+"playing", round: roomData.round + 1 });
+else { roomData.round++; roomData.state = 
+"playing"; }
+await beginRound();
+{
+async function playAgain() {
+if (!isHost) return;
+if (online) {
+const players = {};
+Object.entries(roomData.players).forEach(([id, 
+p]) => players[id] = { ...p, score: 0 });
+await update(dbRoom(), { state: "lobby", round: 0, 
+players, currentRound: null, lastResults: null });
+} else {
+Object.values(roomData.players).forEach(p => 
+p.score = 0);
+roomData.round = 0;
+roomData.state = "lobby";
+renderLobby();
+{
+{
+/* HSV Color Picker + Cursor Ring */
+function hsvToRgb(h, s, v) {
+s /= 100; v /= 100;
+const c = v * s;
+const x = c * (1 - Math.abs(((h / 60) % 2) - 1));
+const m = v - c;
+let r1 = 0, g1 = 0, b1 = 0;
+if (h < 60) [r1, g1, b1] = [c, x, 0];
+else if (h < 120) [r1, g1, b1] = [x, c, 0];
+else if (h < 180) [r1, g1, b1] = [0, c, x];
+else if (h < 240) [r1, g1, b1] = [0, x, c];
+else if (h < 300) [r1, g1, b1] = [x, 0, c];
+else [r1, g1, b1] = [c, 0, x];
+return [Math.round((r1 + m) * 255), 
+Math.round((g1 + m) * 255), Math.round((b1 + 
+m) * 255)];
+{
+function rgbToHsv(r, g, b) {
+r /= 255; g /= 255; b /= 255;
+const max = Math.max(r, g, b), min = Math.min(r, 
+g, b), d = max - min;
+let h = hue;
+if (d !== 0) {
+if (max === r) h = 60 * (((g - b) / d) % 6);
+else if (max === g) h = 60 * ((b - r) / d + 2);
+else h = 60 * ((r - g) / d + 4);
+if (h < 0) h += 360;
+{
+const s = max === 0 ? 0 : (d / max) * 100;
+const v = max * 100;
+return [h, s, v];
+{
+function toHex(v) { return "#" + v.map(x => 
+Math.max(0, Math.min(255, 
+Math.round(x))).toString(16).padStart(2, 
+"0")).join(""); }
+function updateCursor() {
+$("svCursor").style.left =
+$("svCursor").style.left =
+("svCursor").style.top = ${100 - val}%`;
+{
+function drawSV() {
+const c = $("sv"), ctx = c.getContext("2d"), w = 
+c.width, h = c.height; ctx.fillStyle =hsl(
+("targetColor").style.background = picked;
+updateCursor();
+{
+function pointerPos(e, el) {
+const r = el.getBoundingClientRect();
+return [Math.max(0, Math.min(1, (e.clientX - 
+r.left) / r.width)), Math.max(0, Math.min(1, 
+(e.clientY - r.top) / r.height))];
+{
+function handleSV(e) {
+const [px, py] = pointerPos(e, $`("sv"));
+sat = px * 100;
+val = (1 - py) * 100;
+drawSV();
+syncRGB();
+{
+$("sv").addEventListener("pointerdown", e =&gt; { 
+e.preventDefault(); 
+e.currentTarget.setPointerCapture(e.pointerId); 
+handleSV(e); }); $
+("sv").addEventListener("pointermove", e => { if 
+(e.buttons || e.pressure) handleSV(e); });
+function handleHue(e) {
+const [px] = pointerPos(e, $("hue")); hue = px * 
+360; drawSV(); syncRGB(); } $
+("hue").addEventListener("pointerdown", e => { 
+e.preventDefault(); 
+e.currentTarget.setPointerCapture(e.pointerId); 
+handleHue(e); });
+`$("hue").addEventListener("pointermove", e => { 
+if (e.buttons || e.pressure) handleHue(e); });
+`$("hue").addEventListener("pointermove", e => { 
+if (e.buttons || e.pressure) handleHue(e); });
+function syncRGB() {
+const v = rgb(picked);
+["r", "g", "b"].forEach((id, i) => $`(id).value = v[i]);
+{
+["r", "g", "b"].forEach(id => $
+(id).addEventListener("input", () =&gt; { const v = 
+["r", "g", "b"].map(k =&gt; Math.max(0, 
+Math.min(255, +$(k).value || 0)));
+[hue, sat, val] = rgbToHsv(v[0], v[1], v[2]);
+picked = toHex(v);
+`$("targetColor").style.background = picked;
+drawSV();
+;(({
+("joinBtn").onclick = joinRoom;
+("submitColor").onclick = submitAnswer;
