@@ -292,7 +292,13 @@ select { cursor: pointer; }
 .sv-wrap { position: relative; width: 100%; height: 205px; overflow: hidden; border: 1px solid rgba(255,255,255,.18); border-radius: 16px; background: #26334c; box-shadow: inset 0 2px 12px rgba(0,0,0,.2); touch-action: none; }
 .sv { display: block; width: 100%; height: 100%; cursor: crosshair; }
 .cursor-ring { position: absolute; width: 19px; height: 19px; border: 2.5px solid #fff; border-radius: 50%; box-shadow: 0 0 0 2px rgba(0,0,0,.8), inset 0 0 3px #000; transform: translate(-50%,-50%); pointer-events: none; }
-.hue { width: 100%; height: 20px; border: 1px solid rgba(255,255,255,.2); border-radius: 999px; background: linear-gradient(90deg, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00); cursor: pointer; touch-action: none; }
+.hue { position: relative; width: 100%; height: 20px; border: 1px solid rgba(255,255,255,.2); border-radius: 999px; background: linear-gradient(90deg, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00); cursor: pointer; touch-action: none; }
+.hue::after { content: ""; position: absolute; top: -4px; left: var(--hue-position, 61.1%); width: 8px; height: 26px; border: 2px solid #fff; border-radius: 6px; background: rgba(10,15,29,.35); box-shadow: 0 0 0 1px rgba(0,0,0,.65), 0 2px 8px rgba(0,0,0,.35); transform: translateX(-50%); pointer-events: none; }
+.picked-preview { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 10px 13px; border: 1px solid rgba(164,180,226,.18); border-radius: 14px; background: rgba(255,255,255,.045); }
+.picked-preview-meta { display: grid; gap: 3px; min-width: 0; }
+.picked-preview-meta strong { color: #e9edff; font-size: 13px; }
+.picked-hex { color: #aebbd9; font: 700 12px/1.4 ui-monospace, SFMono-Regular, Consolas, monospace; direction: ltr; letter-spacing: .7px; }
+.picked-swatch { flex: 0 0 76px; width: 76px; height: 44px; border: 2px solid rgba(255,255,255,.45); border-radius: 10px; background: #4d88ff; box-shadow: 0 5px 18px rgba(0,0,0,.22), inset 0 1px 2px rgba(255,255,255,.25); transition: background-color .12s ease; }
 .rgb { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 9px; }
 .rgb label { display: grid; gap: 5px; direction: ltr; text-align: left; }
 .rgb input { min-height: 42px; padding: 8px; text-align: center; font-variant-numeric: tabular-nums; }
@@ -460,6 +466,15 @@ select { cursor: pointer; }
                 <option value="10">10 جولات</option>
               </select>
             </div>
+            <div class="formrow">
+              <label for="phaseDuration">مدة المؤقت لكل مرحلة (للمضيف)</label>
+              <select id="phaseDuration">
+                <option value="20" selected>20 ثانية</option>
+                <option value="40">40 ثانية</option>
+                <option value="60">60 ثانية</option>
+              </select>
+              <p class="small muted">تُطبّق المدة نفسها على حفظ اللون ثم اختيار اللون.</p>
+            </div>
             <button class="primary hide" id="startBtn" type="button">بدء اللعبة</button>
           </div>
           <div class="stack">
@@ -490,7 +505,14 @@ select { cursor: pointer; }
               <canvas class="sv" id="sv" width="600" height="260" aria-label="لوحة اختيار اللون"></canvas>
               <div class="cursor-ring" id="svCursor" aria-hidden="true"></div>
             </div>
-            <div class="hue" id="hue" role="slider" aria-label="تدرج اللون" aria-valuemin="0" aria-valuemax="360" tabindex="0"></div>
+            <div class="hue" id="hue" role="slider" aria-label="تدرج اللون" aria-valuemin="0" aria-valuemax="360" aria-valuenow="220" tabindex="0"></div>
+            <div class="picked-preview" id="pickedPreview" aria-live="polite">
+              <div class="picked-preview-meta">
+                <strong>معاينة اللون المختار</strong>
+                <span class="picked-hex" id="pickedHex">#4D88FF</span>
+              </div>
+              <span class="picked-swatch" id="pickedSwatch" aria-label="معاينة اللون"></span>
+            </div>
             <div class="rgb">
               <label>R<input type="number" id="r" min="0" max="255" value="120" /></label>
               <label>G<input type="number" id="g" min="0" max="255" value="120" /></label>
@@ -537,8 +559,8 @@ const firebaseConfig = {
 const $ = (id) => document.getElementById(id);
 const ROOM_CODE_LENGTH = 6;
 const ROOM_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-const MEMORIZE_SECONDS = 10;
-const GUESS_SECONDS = 15;
+const DEFAULT_PHASE_SECONDS = 20;
+const ALLOWED_PHASE_SECONDS = [20, 40, 60];
 
 let app = null;
 let auth = null;
@@ -779,6 +801,8 @@ function renderLobby() {
   $("startBtn").classList.toggle("hide", !isHost);
   $("roundCount").disabled = !isHost;
   $("roundCount").value = String(roomData.totalRounds || 5);
+  $("phaseDuration").disabled = !isHost;
+  $("phaseDuration").value = String(roomData.phaseSeconds || DEFAULT_PHASE_SECONDS);
   $("lobbyHint").textContent = isHost
     ? "أنت المضيف. اختر عدد الجولات وابدأ عندما ينضم أصدقاؤك."
     : "تم الانضمام بنجاح. انتظر بدء المضيف للعبة.";
@@ -798,6 +822,7 @@ async function createRoom() {
       host: uid,
       state: "lobby",
       totalRounds: 5,
+      phaseSeconds: DEFAULT_PHASE_SECONDS,
       round: 0,
       players: { [uid]: { name: playerName, score: 0 } }
     };
@@ -816,6 +841,7 @@ async function createRoom() {
           host: uid,
           state: "lobby",
           totalRounds: 5,
+          phaseSeconds: DEFAULT_PHASE_SECONDS,
           round: 0,
           players: { [uid]: { name: playerName, score: 0, joinedAt: Date.now() } },
           createdAt: serverTimestamp()
@@ -882,8 +908,13 @@ async function joinRoom() {
 async function startGame() {
   if (!isHost || !roomData) return;
   const totalRounds = Number($("roundCount").value);
+  const phaseSeconds = Number($("phaseDuration").value);
   if (![3, 5, 7, 10].includes(totalRounds)) {
     toast("عدد الجولات المختار غير صالح.");
+    return;
+  }
+  if (!ALLOWED_PHASE_SECONDS.includes(phaseSeconds)) {
+    toast("مدة المؤقت يجب أن تكون 20 أو 40 أو 60 ثانية.");
     return;
   }
   const players = Object.fromEntries(
@@ -893,19 +924,23 @@ async function startGame() {
     toast("أضف لاعباً واحداً على الأقل قبل البدء.");
     return;
   }
-  await beginRound(1, totalRounds, players);
+  await beginRound(1, totalRounds, players, phaseSeconds);
 }
 
-async function beginRound(roundNumber, totalRounds = roomData.totalRounds, players = roomData.players) {
+async function beginRound(roundNumber, totalRounds = roomData.totalRounds, players = roomData.players, phaseSeconds = Number(roomData.phaseSeconds) || DEFAULT_PHASE_SECONDS) {
   if (!isHost || !roomData) return;
   clearInterval(timerInterval);
   timerKey = "";
   submitted = false;
   finishingRound = false;
+  const duration = ALLOWED_PHASE_SECONDS.includes(Number(phaseSeconds))
+    ? Number(phaseSeconds)
+    : DEFAULT_PHASE_SECONDS;
   const nextRound = {
     color: randomColor(),
     phase: "memorize",
-    phaseEnds: Date.now() + MEMORIZE_SECONDS * 1000,
+    phaseSeconds: duration,
+    phaseEnds: Date.now() + duration * 1000,
     answers: {},
     scored: false
   };
@@ -916,12 +951,13 @@ async function beginRound(roundNumber, totalRounds = roomData.totalRounds, playe
         state: "playing",
         round: roundNumber,
         totalRounds,
+        phaseSeconds: duration,
         players,
         currentRound: nextRound,
         lastResults: null
       });
     } else {
-      roomData = { ...roomData, state: "playing", round: roundNumber, totalRounds, players, currentRound: nextRound, lastResults: null };
+      roomData = { ...roomData, state: "playing", round: roundNumber, totalRounds, phaseSeconds: duration, players, currentRound: nextRound, lastResults: null };
       renderGame();
     }
   } catch (error) {
@@ -952,9 +988,10 @@ function renderGame() {
   $("roundLabel").textContent = `الجولة ${roomData.round} من ${roomData.totalRounds}`;
   const memorizing = round.phase === "memorize";
   $("stageTitle").textContent = memorizing ? "احفظ اللون جيداً" : "حان وقت التخمين!";
+  const phaseSeconds = Number(round.phaseSeconds || roomData.phaseSeconds) || DEFAULT_PHASE_SECONDS;
   $("stageText").textContent = memorizing
-    ? "ركّز في درجة اللون، ستختفي بعد انتهاء الوقت."
-    : "حاول اختيار أقرب درجة للون الذي رأيته.";
+    ? `ركّز في درجة اللون، ستختفي بعد ${phaseSeconds} ثانية.`
+    : `لديك ${phaseSeconds} ثانية لاختيار أقرب درجة للون الذي رأيته.`;
   $("targetColor").style.backgroundColor = memorizing ? round.color : "#ffffff";
   $("targetColor").setAttribute("aria-label", memorizing ? "اللون المطلوب حفظه" : "اللون مخفي الآن");
   $("picker").classList.toggle("hide", memorizing);
@@ -1003,16 +1040,17 @@ function startTimer(phaseEnds, phase) {
 
 async function toGuess() {
   if (!isHost || !roomData?.currentRound || roomData.currentRound.phase !== "memorize") return;
-  const phaseEnds = Date.now() + GUESS_SECONDS * 1000;
+  const configuredSeconds = Number(roomData.currentRound.phaseSeconds || roomData.phaseSeconds) || DEFAULT_PHASE_SECONDS;
   try {
     if (online) {
       await runTransaction(ref(db, `rooms/${roomId}/currentRound`), (current) => {
         if (!current || current.phase !== "memorize") return;
-        return { ...current, phase: "guess", phaseEnds };
+        const phaseSeconds = Number(current.phaseSeconds) || configuredSeconds;
+        return { ...current, phase: "guess", phaseEnds: Date.now() + phaseSeconds * 1000 };
       }, { applyLocally: false });
     } else {
       roomData.currentRound.phase = "guess";
-      roomData.currentRound.phaseEnds = phaseEnds;
+      roomData.currentRound.phaseEnds = Date.now() + configuredSeconds * 1000;
       renderGame();
     }
   } catch (error) {
@@ -1341,6 +1379,21 @@ function updateCursor() {
   $("svCursor").style.top = `${100 - val}%`;
 }
 
+function updatePickedPreview() {
+  const swatch = $("pickedSwatch");
+  const hexLabel = $("pickedHex");
+  const hueBar = $("hue");
+  if (swatch) {
+    swatch.style.backgroundColor = picked;
+    swatch.setAttribute("aria-label", `اللون المختار ${picked.toUpperCase()}`);
+  }
+  if (hexLabel) hexLabel.textContent = picked.toUpperCase();
+  if (hueBar) {
+    hueBar.style.setProperty("--hue-position", `${(hue / 360) * 100}%`);
+    hueBar.setAttribute("aria-valuenow", String(Math.round(hue)));
+  }
+}
+
 function drawSV() {
   const canvas = $("sv");
   const context = canvas.getContext("2d");
@@ -1360,6 +1413,7 @@ function drawSV() {
   context.fillRect(0, 0, width, height);
   // Keep the memory target hidden (white) while the colour picker is active.
   updateCursor();
+  updatePickedPreview();
 }
 
 function pointerPosition(event, element) {
@@ -1391,6 +1445,7 @@ function handleHue(event) {
 function syncRGB() {
   const values = hexToRgb(picked);
   ["r", "g", "b"].forEach((id, index) => { $(id).value = String(values[index]); });
+  updatePickedPreview();
 }
 
 function bindPicker() {
@@ -1401,7 +1456,7 @@ function bindPicker() {
     handleSV(event);
   });
   canvas.addEventListener("pointermove", (event) => {
-    if (event.buttons > 0) handleSV(event);
+    if (event.buttons > 0 || event.pressure > 0) handleSV(event);
   });
 
   const hueBar = $("hue");
@@ -1411,7 +1466,7 @@ function bindPicker() {
     handleHue(event);
   });
   hueBar.addEventListener("pointermove", (event) => {
-    if (event.buttons > 0) handleHue(event);
+    if (event.buttons > 0 || event.pressure > 0) handleHue(event);
   });
   hueBar.addEventListener("keydown", (event) => {
     if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(event.key)) return;
@@ -1433,6 +1488,7 @@ function bindPicker() {
       picked = rgbToHex(values);
       [hue, sat, val] = rgbToHsv(...values);
       drawSV();
+      syncRGB();
     });
   });
 }
