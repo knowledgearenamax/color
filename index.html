@@ -402,6 +402,119 @@ select { cursor: pointer; }
 .hue { touch-action: none; }
 @media (max-width: 760px) { .rank-details { flex-basis: 100%; } }
 
+
+/* Updated simple three-slider colour picker */
+#game .picker { max-width: 540px; gap: 17px; }
+.picked-preview {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 13px;
+  border: 1px solid rgba(164,180,226,.2);
+  border-radius: 18px;
+  background: linear-gradient(145deg, rgba(255,255,255,.065), rgba(255,255,255,.025));
+}
+.picked-preview-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; width:100%; }
+.picked-preview-heading strong { color:#e9edff; font-size:14px; }
+.picked-swatch {
+  display:block;
+  width:min(260px, 70vw);
+  aspect-ratio:1;
+  border:5px solid rgba(255,255,255,.16);
+  border-radius:28px;
+  background:#4d88ff;
+  box-shadow:0 20px 55px rgba(0,0,0,.3), 0 0 0 8px rgba(255,255,255,.025), inset 0 1px 3px rgba(255,255,255,.3);
+  transition:background-color .12s ease;
+}
+.picker-controls { display:grid; gap:17px; padding:15px; border:1px solid rgba(164,180,226,.15); border-radius:17px; background:rgba(5,12,27,.24); }
+.picker-range { display:grid; gap:8px; }
+.range-heading { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.range-heading label { color:#e6ebff; font-size:13px; font-weight:800; }
+.range-heading output { min-width:70px; padding:3px 8px; border:1px solid rgba(166,154,255,.2); border-radius:9px; background:rgba(139,124,255,.1); color:#d9d3ff; font:800 12px/1.6 ui-monospace,monospace; text-align:center; direction:ltr; }
+.color-range { --range-bg:linear-gradient(90deg,#555,#aaa); appearance:none; -webkit-appearance:none; width:100%; height:14px; margin:5px 0; border:1px solid rgba(255,255,255,.18); border-radius:999px; outline:none; background:var(--range-bg); cursor:pointer; direction:ltr; }
+.color-range::-webkit-slider-thumb { appearance:none; -webkit-appearance:none; width:25px; height:25px; border:3px solid #fff; border-radius:50%; background:#17213a; box-shadow:0 2px 10px rgba(0,0,0,.45),0 0 0 2px rgba(0,0,0,.22); }
+.color-range::-moz-range-thumb { width:19px; height:19px; border:3px solid #fff; border-radius:50%; background:#17213a; box-shadow:0 2px 10px rgba(0,0,0,.45); }
+.color-range:focus-visible { outline:3px solid rgba(139,124,255,.38); outline-offset:5px; }
+.range-hints { display:flex; justify-content:space-between; gap:8px; color:#8794b3; font-size:10px; }
+.rgb-details { padding:12px 14px; border:1px solid rgba(164,180,226,.15); border-radius:14px; background:rgba(255,255,255,.035); }
+.rgb-details summary { color:#cbd5ed; font-size:13px; font-weight:800; cursor:pointer; }
+.rgb-details p { margin:8px 0 10px; }
+.rgb-details .rgb { margin-top:8px; }
+
+/* Individual round results: three cards per row, each with a square split in two */
+#roundRanks.round-rank-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:17px; align-items:stretch; }
+.round-result-card { display:grid; align-content:start; gap:12px; min-width:0; padding:14px; border:1px solid rgba(164,180,226,.16); border-radius:19px; background:linear-gradient(150deg,rgba(255,255,255,.065),rgba(255,255,255,.025)); box-shadow:0 12px 30px rgba(0,0,0,.13); }
+.round-result-head { display:grid; gap:5px; text-align:center; min-width:0; }
+.round-result-name { overflow-wrap:anywhere; color:#f2f4ff; font-size:15px; font-weight:900; }
+.round-result-meta { display:flex; justify-content:center; align-items:center; gap:7px; flex-wrap:wrap; color:#aebbd9; font-size:12px; }
+.round-result-place { display:inline-flex; align-items:center; justify-content:center; min-width:31px; height:27px; padding:0 8px; border-radius:9px; background:rgba(139,124,255,.14); color:#e0dcff; font-weight:900; }
+.round-result-score { color:#d9d3ff; font-weight:900; font-variant-numeric:tabular-nums; }
+.result-color-stack { display:grid; grid-template-rows:1fr 1fr; width:100%; aspect-ratio:1; overflow:hidden; border:2px solid rgba(255,255,255,.17); border-radius:17px; background:#1b2540; box-shadow:inset 0 2px 8px rgba(0,0,0,.2); }
+.result-color-half { display:grid; align-content:center; justify-items:center; gap:5px; min-height:0; padding:8px; color:#fff; text-align:center; text-shadow:0 2px 5px rgba(0,0,0,.75),0 0 2px rgba(0,0,0,.8); }
+.result-color-half + .result-color-half { border-top:2px solid rgba(255,255,255,.65); }
+.result-color-label { font-size:12px; font-weight:900; }
+.result-color-hex { font:800 11px/1.3 ui-monospace,monospace; direction:ltr; }
+
+/* Final winners podium inspired by the supplied reference image */
+.podium-heading { text-align:center; margin:8px 0 0; }
+.podium-heading h3 { margin:0; color:#f6e5b0; font-size:22px; }
+.podium-heading p { margin:4px 0 0; color:var(--muted); font-size:12px; }
+.podium {
+  position:relative;
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  align-items:end;
+  gap:clamp(8px,2vw,22px);
+  width:min(850px,100%);
+  min-height:330px;
+  margin:12px auto 22px;
+  padding:10px 12px 24px;
+  direction:ltr;
+}
+.podium::after { content:""; position:absolute; z-index:0; right:0; bottom:7px; left:0; height:18px; border:1px solid rgba(255,255,255,.22); border-radius:4px; background:linear-gradient(180deg,#aeb7c8,#59657a 45%,#30394c); box-shadow:0 9px 22px rgba(0,0,0,.35); }
+.podium-slot { position:relative; z-index:1; display:grid; grid-template-rows:minmax(118px,auto) auto; gap:0; min-width:0; padding:0; border:0; background:transparent; text-align:center; direction:rtl; }
+.podium-person { display:grid; align-content:end; justify-items:center; gap:5px; min-width:0; padding:0 4px 13px; }
+.podium-crown { min-height:31px; color:#ffe08a; font-size:27px; line-height:1.1; filter:drop-shadow(0 3px 5px rgba(255,196,71,.35)); }
+.podium-name { max-width:100%; overflow-wrap:anywhere; color:#f6f7ff; font-size:clamp(11px,1.5vw,15px); font-weight:900; }
+.podium-points { color:#c9d1e5; font-size:12px; font-weight:800; font-variant-numeric:tabular-nums; }
+.podium-platform { position:relative; display:grid; align-content:center; justify-items:center; gap:0; min-width:0; border:1px solid rgba(255,255,255,.2); border-bottom:0; border-radius:12px 12px 2px 2px; box-shadow:inset 0 2px 0 rgba(255,255,255,.28),0 8px 18px rgba(0,0,0,.22); }
+.podium-platform::before { content:""; position:absolute; top:-13px; right:-1px; left:-1px; height:13px; border:1px solid rgba(255,255,255,.25); border-bottom:0; border-radius:8px 8px 0 0; background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,.12)); }
+.podium-rank-number { color:rgba(12,19,33,.72); font:900 clamp(48px,8vw,76px)/1 ui-sans-serif,system-ui,sans-serif; text-shadow:0 1px 0 rgba(255,255,255,.27); }
+.podium-medal-label { color:rgba(14,22,38,.8); font-size:11px; font-weight:900; }
+.podium-slot.second .podium-platform { height:142px; background:linear-gradient(135deg,#d7e0ed,#8d9aaf 45%,#657187); }
+.podium-slot.first .podium-platform { height:194px; background:linear-gradient(135deg,#fff0ae,#d6a93e 48%,#94671d); border-color:rgba(255,225,143,.75); }
+.podium-slot.third .podium-platform { height:112px; background:linear-gradient(135deg,#ffd2a3,#c17b48 50%,#80502f); }
+.podium-slot.empty .podium-person { visibility:hidden; }
+.final-others-heading { margin:12px 0 0; color:#dce3f7; font-size:17px; }
+#roundRanks.final-others-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+.final-rank-card { display:flex; align-items:center; gap:10px; min-width:0; padding:12px 13px; border:1px solid rgba(164,180,226,.14); border-radius:14px; background:rgba(255,255,255,.045); }
+.final-rank-number { display:grid; flex:0 0 34px; width:34px; height:34px; place-items:center; border-radius:10px; background:rgba(139,124,255,.14); color:#e0dcff; font-weight:900; }
+.final-rank-name { flex:1; min-width:0; overflow-wrap:anywhere; color:#edf0ff; font-weight:800; }
+.final-rank-score { color:#d9d3ff; font-weight:900; font-variant-numeric:tabular-nums; }
+
+@media (max-width:760px) {
+  .picked-swatch { width:min(210px,58vw); }
+  #roundRanks.round-rank-grid, #roundRanks.final-others-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .podium { min-height:290px; gap:7px; padding-inline:3px; }
+  .podium-slot.first .podium-platform { height:170px; }
+  .podium-slot.second .podium-platform { height:125px; }
+  .podium-slot.third .podium-platform { height:100px; }
+}
+@media (max-width:460px) {
+  #roundRanks.round-rank-grid, #roundRanks.final-others-grid { grid-template-columns:1fr; }
+  .round-result-card { grid-template-columns:minmax(0,1fr) minmax(130px,.9fr); align-items:center; gap:10px; }
+  .round-result-head { text-align:right; }
+  .result-color-stack { grid-column:2; grid-row:1; }
+  .podium { min-height:265px; }
+  .podium-slot { grid-template-rows:minmax(104px,auto) auto; }
+  .podium-name { font-size:10px; }
+  .podium-points { font-size:10px; }
+  .podium-slot.first .podium-platform { height:145px; }
+  .podium-slot.second .podium-platform { height:108px; }
+  .podium-slot.third .podium-platform { height:88px; }
+  .podium-rank-number { font-size:48px; }
+}
+
   </style>
 </head>
 <body>
@@ -501,23 +614,53 @@ select { cursor: pointer; }
             <p class="muted small">لن تظهر اختيارات اللاعبين الآخرين حتى تنتهي الجولة.</p>
           </div>
           <div class="picker" id="picker">
-            <div class="sv-wrap">
-              <canvas class="sv" id="sv" width="600" height="260" aria-label="لوحة اختيار اللون"></canvas>
-              <div class="cursor-ring" id="svCursor" aria-hidden="true"></div>
-            </div>
-            <div class="hue" id="hue" role="slider" aria-label="تدرج اللون" aria-valuemin="0" aria-valuemax="360" aria-valuenow="220" tabindex="0"></div>
             <div class="picked-preview" id="pickedPreview" aria-live="polite">
-              <div class="picked-preview-meta">
+              <div class="picked-preview-heading">
                 <strong>معاينة اللون المختار</strong>
                 <span class="picked-hex" id="pickedHex">#4D88FF</span>
               </div>
-              <span class="picked-swatch" id="pickedSwatch" aria-label="معاينة اللون"></span>
+              <div class="picked-swatch" id="pickedSwatch" aria-label="معاينة اللون المختار"></div>
             </div>
-            <div class="rgb">
-              <label>R<input type="number" id="r" min="0" max="255" value="120" /></label>
-              <label>G<input type="number" id="g" min="0" max="255" value="120" /></label>
-              <label>B<input type="number" id="b" min="0" max="255" value="120" /></label>
+
+            <div class="picker-controls" aria-label="أدوات ضبط اللون">
+              <div class="picker-range">
+                <div class="range-heading">
+                  <label for="hue">1. اختر اللون الأساسي</label>
+                  <output id="hueValue" for="hue">220°</output>
+                </div>
+                <input class="color-range hue-range" type="range" id="hue" min="0" max="359" step="1" value="220" aria-label="اللون الأساسي" />
+                <div class="range-hints"><span>أحمر</span><span>أصفر</span><span>أخضر</span><span>أزرق</span><span>بنفسجي</span></div>
+              </div>
+
+              <div class="picker-range">
+                <div class="range-heading">
+                  <label for="lean">2. ميل اللون المجاور</label>
+                  <output id="leanValue" for="lean">بدون ميل</output>
+                </div>
+                <input class="color-range" type="range" id="lean" min="-45" max="45" step="1" value="0" aria-label="الميل نحو اللون السابق أو التالي" />
+                <div class="range-hints"><span>نحو السابق</span><span>اللون المختار</span><span>نحو التالي</span></div>
+              </div>
+
+              <div class="picker-range">
+                <div class="range-heading">
+                  <label for="lightness">3. درجة الفاتح والغامق</label>
+                  <output id="lightnessValue" for="lightness">65%</output>
+                </div>
+                <input class="color-range" type="range" id="lightness" min="8" max="92" step="1" value="65" aria-label="درجة اللون من الغامق إلى الفاتح" />
+                <div class="range-hints"><span>غامق</span><span>متوسط</span><span>فاتح</span></div>
+              </div>
             </div>
+
+            <details class="rgb-details">
+              <summary>ضبط دقيق إضافي (RGB)</summary>
+              <p class="small muted">يمكنك إدخال قيم الأحمر والأخضر والأزرق يدوياً للحصول على درجة دقيقة.</p>
+              <div class="rgb">
+                <label>R<input type="number" id="r" min="0" max="255" value="77" /></label>
+                <label>G<input type="number" id="g" min="0" max="255" value="136" /></label>
+                <label>B<input type="number" id="b" min="0" max="255" value="255" /></label>
+              </div>
+            </details>
+
             <button class="success" id="submitColor" type="button">تأكيد اللون</button>
             <div class="ready hide" id="readyMsg" role="status">✓ تم تسجيل اختيارك</div>
           </div>
@@ -579,8 +722,9 @@ let finishingRound = false;
 let soundEnabled = true;
 let audioCtx = null;
 let hue = 220;
-let sat = 70;
-let val = 100;
+let lean = 0;
+let lightness = 65;
+let saturation = 100;
 let picked = "#4d88ff";
 let initPromise = null;
 
@@ -998,7 +1142,6 @@ function renderGame() {
   $("submitColor").disabled = memorizing || submitted;
   $("readyMsg").classList.toggle("hide", !submitted);
   if (!memorizing && !submitted) {
-    drawSV();
     syncRGB();
   }
   renderReadyStrip();
@@ -1180,48 +1323,62 @@ async function finishRound() {
   }
 }
 
-function createSwatch(color, caption) {
-  const wrapper = document.createElement("div");
-  wrapper.className = "swatch-item";
-  const swatch = document.createElement("div");
-  swatch.className = "swatch-color";
-  swatch.style.backgroundColor = color;
-  swatch.setAttribute("aria-label", color);
-  const label = document.createElement("span");
-  label.className = "small muted";
-  label.textContent = `${caption}: ${color.toUpperCase()}`;
-  wrapper.append(swatch, label);
-  return wrapper;
+function createResultColorHalf(color, label) {
+  const half = document.createElement("div");
+  half.className = "result-color-half";
+  half.style.backgroundColor = color;
+  const title = document.createElement("span");
+  title.className = "result-color-label";
+  title.textContent = label;
+  const hex = document.createElement("span");
+  hex.className = "result-color-hex";
+  hex.textContent = String(color || "#000000").toUpperCase();
+  half.append(title, hex);
+  return half;
 }
 
 function renderResults() {
   show("results");
   sfx.reveal();
   $("resultTitle").textContent = `نتائج الجولة ${roomData.round}`;
-  $("resultSubtitle").textContent = "الترتيب حسب دقة مطابقة اللون. اللون الأول هو المطلوب والثاني اختيار اللاعب.";
+  $("resultSubtitle").textContent = "الجزء العلوي هو لون الجولة، والجزء السفلي هو اللون الذي اختاره كل لاعب.";
   $("finalShowcase").classList.add("hide");
   $("finalShowcase").replaceChildren();
+
   const ranking = $("roundRanks");
+  ranking.className = "rank round-rank-grid";
   ranking.replaceChildren();
   const entries = Object.entries(roomData.lastResults || {}).sort((a, b) => b[1].accuracy - a[1].accuracy);
+  const targetColor = roomData.currentRound?.color || "#ffffff";
+
   entries.forEach(([id, result], index) => {
-    const item = document.createElement("div");
-    item.className = "rankitem";
-    const place = document.createElement("b");
-    place.textContent = ["🥇", "🥈", "🥉"][index] || `#${index + 1}`;
-    const details = document.createElement("div");
-    details.className = "rank-details";
+    const card = document.createElement("article");
+    card.className = "round-result-card";
+
+    const header = document.createElement("div");
+    header.className = "round-result-head";
     const name = document.createElement("strong");
+    name.className = "round-result-name";
     name.textContent = result.name || roomData.players?.[id]?.name || "لاعب";
-    const score = document.createElement("div");
-    score.className = "small muted";
-    score.textContent = `دقة المطابقة: ${Number(result.accuracy || 0).toFixed(2)} / 10`;
-    details.append(name, score);
-    const swatches = document.createElement("div");
-    swatches.className = "swatches";
-    swatches.append(createSwatch(roomData.currentRound?.color || "#ffffff", "اللون الأصلي"), createSwatch(result.answer || "#000000", "اختيارك"));
-    item.append(place, details, swatches);
-    ranking.append(item);
+    const meta = document.createElement("div");
+    meta.className = "round-result-meta";
+    const place = document.createElement("span");
+    place.className = "round-result-place";
+    place.textContent = `#${index + 1}`;
+    const score = document.createElement("span");
+    score.className = "round-result-score";
+    score.textContent = `${Number(result.accuracy || 0).toFixed(2)} / 10`;
+    meta.append(place, score);
+    header.append(name, meta);
+
+    const colors = document.createElement("div");
+    colors.className = "result-color-stack";
+    colors.append(
+      createResultColorHalf(targetColor, "لون الجولة"),
+      createResultColorHalf(result.answer || "#000000", "لون اللاعب")
+    );
+    card.append(header, colors);
+    ranking.append(card);
   });
 
   const lastRound = Number(roomData.round) >= Number(roomData.totalRounds);
@@ -1239,61 +1396,86 @@ function renderFinal() {
   showcase.classList.remove("hide");
   showcase.replaceChildren();
   const ranking = $("roundRanks");
+  ranking.className = "rank final-others-grid";
   ranking.replaceChildren();
 
   const sorted = Object.entries(roomData.players || {}).sort((a, b) => (b[1].score || 0) - (a[1].score || 0));
-  const winner = sorted[0]?.[1];
-  if (winner) {
-    const banner = document.createElement("div");
-    banner.className = "winner-banner";
-    const crown = document.createElement("div");
-    crown.textContent = "👑";
-    crown.style.fontSize = "30px";
-    const heading = document.createElement("h3");
-    heading.textContent = `مبروك يا ${winner.name || "بطل"}!`;
-    const score = document.createElement("div");
-    score.className = "muted small";
-    score.textContent = `المجموع: ${(winner.score || 0).toFixed(2)} نقطة`;
-    banner.append(crown, heading, score);
-    showcase.append(banner);
+  if (sorted.length) {
+    const heading = document.createElement("div");
+    heading.className = "podium-heading";
+    const title = document.createElement("h3");
+    title.textContent = "منصة الأبطال";
+    const note = document.createElement("p");
+    note.textContent = "أصحاب المراكز الثلاثة الأولى في تحدي الألوان";
+    heading.append(title, note);
+    showcase.append(heading);
+
+    const podium = document.createElement("div");
+    podium.className = "podium";
+    podium.setAttribute("aria-label", "منصة المراكز الثلاثة الأولى");
+    // Keep second on the left, winner in the centre and third on the right.
+    const podiumPlaces = [
+      { rank: 2, entry: sorted[1], className: "second", label: "المركز الثاني" },
+      { rank: 1, entry: sorted[0], className: "first", label: "المركز الأول" },
+      { rank: 3, entry: sorted[2], className: "third", label: "المركز الثالث" }
+    ];
+
+    podiumPlaces.forEach(({ rank, entry, className, label }) => {
+      const slot = document.createElement("div");
+      slot.className = `podium-slot ${className}${entry ? "" : " empty"}`;
+      const person = document.createElement("div");
+      person.className = "podium-person";
+      const crown = document.createElement("div");
+      crown.className = "podium-crown";
+      crown.textContent = rank === 1 && entry ? "👑" : "";
+      const name = document.createElement("strong");
+      name.className = "podium-name";
+      name.textContent = entry ? (entry[1].name || "لاعب") : "—";
+      const points = document.createElement("span");
+      points.className = "podium-points";
+      points.textContent = entry ? `${Number(entry[1].score || 0).toFixed(2)} نقطة` : "";
+      person.append(crown, name, points);
+
+      const platform = document.createElement("div");
+      platform.className = "podium-platform";
+      const number = document.createElement("span");
+      number.className = "podium-rank-number";
+      number.textContent = String(rank);
+      const medalLabel = document.createElement("span");
+      medalLabel.className = "podium-medal-label";
+      medalLabel.textContent = label;
+      platform.append(number, medalLabel);
+      slot.append(person, platform);
+      podium.append(slot);
+    });
+    showcase.append(podium);
   }
 
-  const podium = document.createElement("div");
-  podium.className = "podium";
-  const podiumOrder = [sorted[1], sorted[0], sorted[2]].filter(Boolean);
-  podiumOrder.forEach((entry, position) => {
-    const [id, player] = entry;
-    const slot = document.createElement("div");
-    slot.className = `podium-slot ${position === 1 ? "first" : position === 0 ? "second" : "third"}`;
-    const actualRank = sorted.findIndex(([playerId]) => playerId === id);
-    const medal = document.createElement("div");
-    medal.style.fontSize = "22px";
-    medal.textContent = ["🥇", "🥈", "🥉"][actualRank] || `#${actualRank + 1}`;
-    const name = document.createElement("strong");
-    name.textContent = player.name || "لاعب";
-    const points = document.createElement("div");
-    points.className = "score";
-    points.textContent = Number(player.score || 0).toFixed(2);
-    slot.append(medal, name, points);
-    podium.append(slot);
-  });
-  if (podiumOrder.length) showcase.append(podium);
+  if (sorted.length > 3) {
+    const othersHeading = document.createElement("h3");
+    othersHeading.className = "final-others-heading";
+    othersHeading.textContent = "بقية الترتيب";
+    showcase.append(othersHeading);
 
-  sorted.forEach(([id, player], index) => {
-    const item = document.createElement("div");
-    item.className = "rankitem";
-    const place = document.createElement("b");
-    place.textContent = ["🥇", "🥈", "🥉"][index] || `#${index + 1}`;
-    const name = document.createElement("strong");
-    name.style.flex = "1";
-    name.textContent = player.name || "لاعب";
-    const score = document.createElement("span");
-    score.className = "score";
-    score.textContent = Number(player.score || 0).toFixed(2);
-    item.append(place, name, score);
-    ranking.append(item);
-  });
+    sorted.slice(3).forEach(([id, player], offset) => {
+      const actualRank = offset + 4;
+      const item = document.createElement("div");
+      item.className = "final-rank-card";
+      const place = document.createElement("span");
+      place.className = "final-rank-number";
+      place.textContent = String(actualRank);
+      const name = document.createElement("strong");
+      name.className = "final-rank-name";
+      name.textContent = player.name || "لاعب";
+      const score = document.createElement("span");
+      score.className = "final-rank-score";
+      score.textContent = Number(player.score || 0).toFixed(2);
+      item.append(place, name, score);
+      ranking.append(item);
+    });
+  }
 
+  ranking.classList.toggle("hide", sorted.length <= 3);
   $("nextBtn").classList.add("hide");
   $("againBtn").classList.toggle("hide", !isHost);
 }
@@ -1334,112 +1516,80 @@ async function playAgain() {
   }
 }
 
-/* HSV colour picker */
-function hsvToRgb(h, s, v) {
-  s /= 100;
-  v /= 100;
-  const chroma = v * s;
+/* Three-slider HSL colour picker with exact RGB fine tuning */
+function hslToRgb(h, s, l) {
+  h = ((h % 360) + 360) % 360;
+  s = Math.max(0, Math.min(100, s)) / 100;
+  l = Math.max(0, Math.min(100, l)) / 100;
+  const chroma = (1 - Math.abs(2 * l - 1)) * s;
   const x = chroma * (1 - Math.abs(((h / 60) % 2) - 1));
-  const m = v - chroma;
-  let red = 0;
-  let green = 0;
-  let blue = 0;
-  if (h < 60) [red, green, blue] = [chroma, x, 0];
-  else if (h < 120) [red, green, blue] = [x, chroma, 0];
-  else if (h < 180) [red, green, blue] = [0, chroma, x];
-  else if (h < 240) [red, green, blue] = [0, x, chroma];
-  else if (h < 300) [red, green, blue] = [x, 0, chroma];
-  else [red, green, blue] = [chroma, 0, x];
-  return [red, green, blue].map((channel) => Math.round((channel + m) * 255));
+  const m = l - chroma / 2;
+  let r = 0, g = 0, b = 0;
+  if (h < 60) [r, g, b] = [chroma, x, 0];
+  else if (h < 120) [r, g, b] = [x, chroma, 0];
+  else if (h < 180) [r, g, b] = [0, chroma, x];
+  else if (h < 240) [r, g, b] = [0, x, chroma];
+  else if (h < 300) [r, g, b] = [x, 0, chroma];
+  else [r, g, b] = [chroma, 0, x];
+  return [r, g, b].map((channel) => Math.round((channel + m) * 255));
 }
 
-function rgbToHsv(red, green, blue) {
-  const r = red / 255;
-  const g = green / 255;
-  const b = blue / 255;
-  const max = Math.max(r, g, b);
-  const min = Math.min(r, g, b);
-  const difference = max - min;
-  let resultHue = hue;
-  if (difference !== 0) {
-    if (max === r) resultHue = 60 * (((g - b) / difference) % 6);
-    else if (max === g) resultHue = 60 * ((b - r) / difference + 2);
-    else resultHue = 60 * ((r - g) / difference + 4);
-    if (resultHue < 0) resultHue += 360;
+function rgbToHsl(red, green, blue) {
+  const r = red / 255, g = green / 255, b = blue / 255;
+  const max = Math.max(r, g, b), min = Math.min(r, g, b);
+  const delta = max - min;
+  const l = (max + min) / 2;
+  let h = hue;
+  let s = 0;
+  if (delta !== 0) {
+    s = delta / (1 - Math.abs(2 * l - 1));
+    if (max === r) h = 60 * (((g - b) / delta) % 6);
+    else if (max === g) h = 60 * ((b - r) / delta + 2);
+    else h = 60 * ((r - g) / delta + 4);
+    if (h < 0) h += 360;
   }
-  return [resultHue, max === 0 ? 0 : (difference / max) * 100, max * 100];
+  return [h, s * 100, l * 100];
 }
 
 function rgbToHex(values) {
   return `#${values.map((value) => Math.max(0, Math.min(255, Math.round(value))).toString(16).padStart(2, "0")).join("")}`;
 }
 
-function updateCursor() {
-  $("svCursor").style.left = `${sat}%`;
-  $("svCursor").style.top = `${100 - val}%`;
+function effectiveHue() {
+  return (hue + lean + 360) % 360;
+}
+
+function updateSliderBackgrounds() {
+  const baseHue = hue;
+  const finalHue = effectiveHue();
+  const leanSlider = $("lean");
+  const lightnessSlider = $("lightness");
+  if (leanSlider) {
+    leanSlider.style.background = `linear-gradient(90deg, hsl(${(baseHue - 45 + 360) % 360}, 88%, 54%), hsl(${baseHue}, 88%, 54%), hsl(${(baseHue + 45) % 360}, 88%, 54%))`;
+  }
+  if (lightnessSlider) {
+    lightnessSlider.style.background = `linear-gradient(90deg, hsl(${finalHue}, ${saturation}%, 8%), hsl(${finalHue}, ${saturation}%, 50%), hsl(${finalHue}, ${saturation}%, 92%))`;
+  }
 }
 
 function updatePickedPreview() {
   const swatch = $("pickedSwatch");
   const hexLabel = $("pickedHex");
-  const hueBar = $("hue");
   if (swatch) {
     swatch.style.backgroundColor = picked;
     swatch.setAttribute("aria-label", `اللون المختار ${picked.toUpperCase()}`);
   }
   if (hexLabel) hexLabel.textContent = picked.toUpperCase();
-  if (hueBar) {
-    hueBar.style.setProperty("--hue-position", `${(hue / 360) * 100}%`);
-    hueBar.setAttribute("aria-valuenow", String(Math.round(hue)));
-  }
-}
-
-function drawSV() {
-  const canvas = $("sv");
-  const context = canvas.getContext("2d");
-  const width = canvas.width;
-  const height = canvas.height;
-  context.fillStyle = `hsl(${hue}, 100%, 50%)`;
-  context.fillRect(0, 0, width, height);
-  const whiteGradient = context.createLinearGradient(0, 0, width, 0);
-  whiteGradient.addColorStop(0, "#fff");
-  whiteGradient.addColorStop(1, "rgba(255,255,255,0)");
-  context.fillStyle = whiteGradient;
-  context.fillRect(0, 0, width, height);
-  const blackGradient = context.createLinearGradient(0, 0, 0, height);
-  blackGradient.addColorStop(0, "rgba(0,0,0,0)");
-  blackGradient.addColorStop(1, "#000");
-  context.fillStyle = blackGradient;
-  context.fillRect(0, 0, width, height);
-  // Keep the memory target hidden (white) while the colour picker is active.
-  updateCursor();
-  updatePickedPreview();
-}
-
-function pointerPosition(event, element) {
-  const bounds = element.getBoundingClientRect();
-  return [
-    Math.max(0, Math.min(1, (event.clientX - bounds.left) / bounds.width)),
-    Math.max(0, Math.min(1, (event.clientY - bounds.top) / bounds.height))
-  ];
-}
-
-function handleSV(event) {
-  const [x, y] = pointerPosition(event, $("sv"));
-  sat = x * 100;
-  val = (1 - y) * 100;
-  picked = rgbToHex(hsvToRgb(hue, sat, val));
-  drawSV();
-  syncRGB();
-}
-
-function handleHue(event) {
-  const [x] = pointerPosition(event, $("hue"));
-  hue = x * 360;
-  $("hue").setAttribute("aria-valuenow", String(Math.round(hue)));
-  picked = rgbToHex(hsvToRgb(hue, sat, val));
-  drawSV();
-  syncRGB();
+  const hueInput = $("hue");
+  const leanInput = $("lean");
+  const lightnessInput = $("lightness");
+  if (hueInput) hueInput.value = String(Math.round(hue));
+  if (leanInput) leanInput.value = String(Math.round(lean));
+  if (lightnessInput) lightnessInput.value = String(Math.round(lightness));
+  $("hueValue").textContent = `${Math.round(hue)}°`;
+  $("leanValue").textContent = lean === 0 ? "بدون ميل" : `${lean < 0 ? "السابق" : "التالي"} ${Math.abs(Math.round(lean))}°`;
+  $("lightnessValue").textContent = `${Math.round(lightness)}%`;
+  updateSliderBackgrounds();
 }
 
 function syncRGB() {
@@ -1448,49 +1598,35 @@ function syncRGB() {
   updatePickedPreview();
 }
 
-function bindPicker() {
-  const canvas = $("sv");
-  canvas.addEventListener("pointerdown", (event) => {
-    event.preventDefault();
-    canvas.setPointerCapture(event.pointerId);
-    handleSV(event);
-  });
-  canvas.addEventListener("pointermove", (event) => {
-    if (event.buttons > 0 || event.pressure > 0) handleSV(event);
-  });
+function updateFromSliders() {
+  hue = Number($("hue").value);
+  lean = Number($("lean").value);
+  lightness = Number($("lightness").value);
+  picked = rgbToHex(hslToRgb(effectiveHue(), saturation, lightness));
+  syncRGB();
+}
 
-  const hueBar = $("hue");
-  hueBar.addEventListener("pointerdown", (event) => {
-    event.preventDefault();
-    hueBar.setPointerCapture(event.pointerId);
-    handleHue(event);
-  });
-  hueBar.addEventListener("pointermove", (event) => {
-    if (event.buttons > 0 || event.pressure > 0) handleHue(event);
-  });
-  hueBar.addEventListener("keydown", (event) => {
-    if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(event.key)) return;
-    event.preventDefault();
-    const direction = event.key === "ArrowLeft" || event.key === "ArrowDown" ? -1 : 1;
-    hue = (hue + direction * 3 + 360) % 360;
-    picked = rgbToHex(hsvToRgb(hue, sat, val));
-    hueBar.setAttribute("aria-valuenow", String(Math.round(hue)));
-    drawSV();
-    syncRGB();
+function bindPicker() {
+  ["hue", "lean", "lightness"].forEach((id) => {
+    $(id).addEventListener("input", updateFromSliders);
   });
 
   ["r", "g", "b"].forEach((id) => {
     $(id).addEventListener("input", () => {
       const values = ["r", "g", "b"].map((key) => {
-        const number = Number($(key).value);
+        const raw = $(key).value;
+        const number = raw === "" ? 0 : Number(raw);
         return Number.isFinite(number) ? Math.max(0, Math.min(255, number)) : 0;
       });
       picked = rgbToHex(values);
-      [hue, sat, val] = rgbToHsv(...values);
-      drawSV();
-      syncRGB();
+      [hue, saturation, lightness] = rgbToHsl(...values);
+      lean = 0;
+      updatePickedPreview();
     });
   });
+
+  // Initialise all controls from the same starting colour.
+  syncRGB();
 }
 
 async function copyText(value, successMessage) {
@@ -1549,7 +1685,6 @@ function bindEvents() {
 
 bindPicker();
 bindEvents();
-drawSV();
 void initializeFirebase();
 
 window.addEventListener("beforeunload", () => {
