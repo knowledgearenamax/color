@@ -555,7 +555,6 @@ select { cursor: pointer; }
             <button class="secondary" id="joinBtn" type="button">الانضمام إلى غرفة</button>
           </div>
         </div>
-        <p class="small muted">تحتاج المنافسة بين أجهزة مختلفة إلى تفعيل Anonymous Authentication وضبط قواعد Firebase Realtime Database. عند تعذر الاتصال يمكنك تجربة اللعبة محلياً.</p>
       </section>
 
       <section class="card hide" id="lobby">
@@ -580,13 +579,13 @@ select { cursor: pointer; }
               </select>
             </div>
             <div class="formrow">
-              <label for="phaseDuration">مدة المؤقت لكل مرحلة (للمضيف)</label>
-              <select id="phaseDuration">
+              <label for="guessDuration">مدة اختيار اللون (للمضيف)</label>
+              <select id="guessDuration">
                 <option value="20" selected>20 ثانية</option>
                 <option value="40">40 ثانية</option>
                 <option value="60">60 ثانية</option>
               </select>
-              <p class="small muted">تُطبّق المدة نفسها على حفظ اللون ثم اختيار اللون.</p>
+              <p class="small muted">مدة حفظ اللون ثابتة: 20 ثانية. هذا الإعداد يغيّر وقت الاختيار فقط.</p>
             </div>
             <button class="primary hide" id="startBtn" type="button">بدء اللعبة</button>
           </div>
@@ -945,8 +944,8 @@ function renderLobby() {
   $("startBtn").classList.toggle("hide", !isHost);
   $("roundCount").disabled = !isHost;
   $("roundCount").value = String(roomData.totalRounds || 5);
-  $("phaseDuration").disabled = !isHost;
-  $("phaseDuration").value = String(roomData.phaseSeconds || DEFAULT_PHASE_SECONDS);
+  $("guessDuration").disabled = !isHost;
+  $("guessDuration").value = String(roomData.guessSeconds || roomData.phaseSeconds || DEFAULT_PHASE_SECONDS);
   $("lobbyHint").textContent = isHost
     ? "أنت المضيف. اختر عدد الجولات وابدأ عندما ينضم أصدقاؤك."
     : "تم الانضمام بنجاح. انتظر بدء المضيف للعبة.";
@@ -966,7 +965,7 @@ async function createRoom() {
       host: uid,
       state: "lobby",
       totalRounds: 5,
-      phaseSeconds: DEFAULT_PHASE_SECONDS,
+      guessSeconds: DEFAULT_PHASE_SECONDS,
       round: 0,
       players: { [uid]: { name: playerName, score: 0 } }
     };
@@ -985,7 +984,7 @@ async function createRoom() {
           host: uid,
           state: "lobby",
           totalRounds: 5,
-          phaseSeconds: DEFAULT_PHASE_SECONDS,
+          guessSeconds: DEFAULT_PHASE_SECONDS,
           round: 0,
           players: { [uid]: { name: playerName, score: 0, joinedAt: Date.now() } },
           createdAt: serverTimestamp()
@@ -1052,13 +1051,13 @@ async function joinRoom() {
 async function startGame() {
   if (!isHost || !roomData) return;
   const totalRounds = Number($("roundCount").value);
-  const phaseSeconds = Number($("phaseDuration").value);
+  const guessSeconds = Number($("guessDuration").value);
   if (![3, 5, 7, 10].includes(totalRounds)) {
     toast("عدد الجولات المختار غير صالح.");
     return;
   }
-  if (!ALLOWED_PHASE_SECONDS.includes(phaseSeconds)) {
-    toast("مدة المؤقت يجب أن تكون 20 أو 40 أو 60 ثانية.");
+  if (!ALLOWED_PHASE_SECONDS.includes(guessSeconds)) {
+    toast("مدة اختيار اللون يجب أن تكون 20 أو 40 أو 60 ثانية.");
     return;
   }
   const players = Object.fromEntries(
@@ -1068,23 +1067,25 @@ async function startGame() {
     toast("أضف لاعباً واحداً على الأقل قبل البدء.");
     return;
   }
-  await beginRound(1, totalRounds, players, phaseSeconds);
+  await beginRound(1, totalRounds, players, guessSeconds);
 }
 
-async function beginRound(roundNumber, totalRounds = roomData.totalRounds, players = roomData.players, phaseSeconds = Number(roomData.phaseSeconds) || DEFAULT_PHASE_SECONDS) {
+async function beginRound(roundNumber, totalRounds = roomData.totalRounds, players = roomData.players, guessSeconds = Number(roomData.guessSeconds || roomData.phaseSeconds) || DEFAULT_PHASE_SECONDS) {
   if (!isHost || !roomData) return;
   clearInterval(timerInterval);
   timerKey = "";
   submitted = false;
   finishingRound = false;
-  const duration = ALLOWED_PHASE_SECONDS.includes(Number(phaseSeconds))
-    ? Number(phaseSeconds)
+  const guessDuration = ALLOWED_PHASE_SECONDS.includes(Number(guessSeconds))
+    ? Number(guessSeconds)
     : DEFAULT_PHASE_SECONDS;
+  const memorizeDuration = 20;
   const nextRound = {
     color: randomColor(),
     phase: "memorize",
-    phaseSeconds: duration,
-    phaseEnds: Date.now() + duration * 1000,
+    memorizeSeconds: memorizeDuration,
+    guessSeconds: guessDuration,
+    phaseEnds: Date.now() + memorizeDuration * 1000,
     answers: {},
     scored: false
   };
@@ -1095,13 +1096,13 @@ async function beginRound(roundNumber, totalRounds = roomData.totalRounds, playe
         state: "playing",
         round: roundNumber,
         totalRounds,
-        phaseSeconds: duration,
+        guessSeconds: guessDuration,
         players,
         currentRound: nextRound,
         lastResults: null
       });
     } else {
-      roomData = { ...roomData, state: "playing", round: roundNumber, totalRounds, phaseSeconds: duration, players, currentRound: nextRound, lastResults: null };
+      roomData = { ...roomData, state: "playing", round: roundNumber, totalRounds, guessSeconds: guessDuration, players, currentRound: nextRound, lastResults: null };
       renderGame();
     }
   } catch (error) {
@@ -1132,10 +1133,11 @@ function renderGame() {
   $("roundLabel").textContent = `الجولة ${roomData.round} من ${roomData.totalRounds}`;
   const memorizing = round.phase === "memorize";
   $("stageTitle").textContent = memorizing ? "احفظ اللون جيداً" : "حان وقت التخمين!";
-  const phaseSeconds = Number(round.phaseSeconds || roomData.phaseSeconds) || DEFAULT_PHASE_SECONDS;
+  const memorizeSeconds = 20;
+  const guessSeconds = Number(round.guessSeconds || roomData.guessSeconds || roomData.phaseSeconds) || DEFAULT_PHASE_SECONDS;
   $("stageText").textContent = memorizing
-    ? `ركّز في درجة اللون، ستختفي بعد ${phaseSeconds} ثانية.`
-    : `لديك ${phaseSeconds} ثانية لاختيار أقرب درجة للون الذي رأيته.`;
+    ? `ركّز في درجة اللون، ستختفي بعد ${memorizeSeconds} ثانية.`
+    : `لديك ${guessSeconds} ثانية لاختيار أقرب درجة للون الذي رأيته.`;
   $("targetColor").style.backgroundColor = memorizing ? round.color : "#ffffff";
   $("targetColor").setAttribute("aria-label", memorizing ? "اللون المطلوب حفظه" : "اللون مخفي الآن");
   $("picker").classList.toggle("hide", memorizing);
@@ -1183,13 +1185,13 @@ function startTimer(phaseEnds, phase) {
 
 async function toGuess() {
   if (!isHost || !roomData?.currentRound || roomData.currentRound.phase !== "memorize") return;
-  const configuredSeconds = Number(roomData.currentRound.phaseSeconds || roomData.phaseSeconds) || DEFAULT_PHASE_SECONDS;
+  const configuredSeconds = Number(roomData.currentRound.guessSeconds || roomData.guessSeconds || roomData.currentRound.phaseSeconds || roomData.phaseSeconds) || DEFAULT_PHASE_SECONDS;
   try {
     if (online) {
       await runTransaction(ref(db, `rooms/${roomId}/currentRound`), (current) => {
         if (!current || current.phase !== "memorize") return;
-        const phaseSeconds = Number(current.phaseSeconds) || configuredSeconds;
-        return { ...current, phase: "guess", phaseEnds: Date.now() + phaseSeconds * 1000 };
+        const guessSeconds = Number(current.guessSeconds || current.phaseSeconds) || configuredSeconds;
+        return { ...current, phase: "guess", phaseEnds: Date.now() + guessSeconds * 1000 };
       }, { applyLocally: false });
     } else {
       roomData.currentRound.phase = "guess";
@@ -1562,8 +1564,15 @@ function effectiveHue() {
 function updateSliderBackgrounds() {
   const baseHue = hue;
   const finalHue = effectiveHue();
+  const hueSlider = $("hue");
   const leanSlider = $("lean");
   const lightnessSlider = $("lightness");
+
+  // A full hue spectrum makes the first control visibly represent every base colour.
+  if (hueSlider) {
+    hueSlider.style.background = "linear-gradient(90deg, #ff0000 0%, #ffff00 16.66%, #00ff00 33.33%, #00ffff 50%, #0000ff 66.66%, #ff00ff 83.33%, #ff0000 100%)";
+    hueSlider.setAttribute("aria-valuenow", String(Math.round(hue)));
+  }
   if (leanSlider) {
     leanSlider.style.background = `linear-gradient(90deg, hsl(${(baseHue - 45 + 360) % 360}, 88%, 54%), hsl(${baseHue}, 88%, 54%), hsl(${(baseHue + 45) % 360}, 88%, 54%))`;
   }
